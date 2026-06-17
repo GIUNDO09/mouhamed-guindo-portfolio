@@ -255,13 +255,46 @@
     .gallery{grid-template-columns:repeat(2,1fr)}
   }
   @media(max-width:680px){
-    .section{padding:64px 0}
+    .section{padding:56px 0}
+    .wrap{padding:0 18px}
     .nav-links{display:none}
     .nav-toggle{display:block}
+    .brand{font-size:1rem}
     .skill-grid,.proj-grid,.video-grid,.cert-grid,.dip-grid,.gallery{grid-template-columns:1fr}
-    .gallery{grid-auto-rows:220px}
-    .gallery figure.wide{grid-column:span 1}
-    .hero-stats{gap:24px}
+    .gallery{grid-auto-rows:240px}
+    .gallery figure.wide,.gallery figure.tall{grid-column:span 1;grid-row:span 1}
+    /* HERO mobile */
+    .hero-grid{padding:48px 0 56px;gap:30px}
+    .hero h1{font-size:2rem}
+    .hero h1 br{display:none}
+    .hero .role{font-size:1.04rem}
+    .hero p.lead{font-size:.98rem;margin-bottom:24px}
+    .hero-cta{margin-bottom:26px}
+    .hero-cta .btn{flex:1 1 auto;justify-content:center}
+    .hero-stats{gap:18px 26px}
+    .stat .num{font-size:1.55rem}
+    .hero-card{max-width:300px;margin:0 auto}
+    .hero-photo{aspect-ratio:1/1}
+    .hero-badge{position:static;margin:14px auto 0;width:max-content;max-width:100%;bottom:auto;left:auto}
+    /* Sections mobile */
+    .section-head{margin-bottom:34px}
+    .section-head h2{font-size:1.65rem}
+    .section-head p{font-size:1rem}
+    .about-grid p{font-size:1rem}
+    .timeline{padding-left:0}
+    .timeline::before{left:7px}
+    .tl-item{padding-left:38px}
+    .tl-item h3{font-size:1.1rem}
+    .contact h2{font-size:1.7rem}
+    .contact p{font-size:1rem}
+    .ci .v{font-size:.95rem;word-break:break-word}
+    .dip-cap b{font-size:.96rem}
+    .vc-cap b{font-size:.95rem}
+  }
+  @media(max-width:380px){
+    .hero h1{font-size:1.8rem}
+    .hero-card{max-width:88vw}
+    .stat .num{font-size:1.4rem}
   }
 </style>
 </head>
@@ -288,7 +321,7 @@
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow">Génie Civil &amp; Structural · BIM</div>
-      <h1>Concevoir, calculer<br>&amp; <span class="accent">visualiser</span> le bâti.</h1>
+      <h1>Concevoir, calculer <br>&amp; <span class="accent">visualiser</span> le bâti.</h1>
       <p class="role">Mouhamed Guindo — Expert Structure &amp; Modélisation BIM</p>
       <p class="lead">Plus de 8 ans d'expérience entre le Maroc et le Sénégal en contrôle technique,
         conception structurale et visualisation architecturale 3D. Maîtrise des Eurocodes, des outils CAO
