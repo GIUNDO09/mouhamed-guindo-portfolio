@@ -30,3 +30,6 @@ projets/nouveau_projet_20260313
 projets/facade-moderne
 projets/devis-r2-client/devis
 projets/annexe-hotel
+
+# Diplômes : aperçu image uniquement, PDF non publiés (anti-téléchargement)
+diplomes/*.pdf
