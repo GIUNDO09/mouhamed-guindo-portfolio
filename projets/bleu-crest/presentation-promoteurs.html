@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Crest — Dossier Investisseur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a4a6e;
+            --secondary: #2a7a8c;
+            --accent: #c8a96e;
+            --dark: #1a2a3a;
+            --light: #f5f9fc;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #0a4a6e 0%, #2a7a8c 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* === HERO === */
+        .hero {
+            height: 100vh;
+            background: var(--gradient);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,165.3C384,171,480,149,576,133.3C672,117,768,107,864,122.7C960,139,1056,181,1152,181.3C1248,181,1344,139,1392,117.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom repeat-x;
+            animation: wave 15s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { background-position-x: 0; }
+            100% { background-position-x: 1440px; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero .cta {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--accent);
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero .cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(200, 169, 110, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === NAVIGATION === */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transform: translateY(-100%);
+            transition: transform 0.3s;
+        }
+
+        nav.visible {
+            transform: translateY(0);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        /* === SECTIONS === */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 4rem;
+            font-weight: 300;
+        }
+
+        /* === OVERVIEW === */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .overview-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .overview-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .overview-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* === STATS === */
+        .stats {
+            background: var(--light);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item .label {
+            font-size: 1.1rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        /* === FEATURES === */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card ul {
+            list-style: none;
+        }
+
+        .feature-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* === FINANCIAL === */
+        .financial {
+            background: var(--light);
+        }
+
+        .financial-table {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-top: 2rem;
+        }
+
+        .financial-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .financial-table th,
+        .financial-table td {
+            padding: 1.5rem;
+            text-align: left;
+        }
+
+        .financial-table th {
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .financial-table tr:nth-child(even) {
+            background: var(--light);
+        }
+
+        .financial-table .highlight {
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        /* === TIMELINE === */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: var(--accent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 3rem 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            width: 45%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            z-index: 2;
+        }
+
+        .timeline-content h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .duration {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* === GALLERY === */
+        .gallery {
+            background: var(--light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 74, 110, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay span {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* === CTA SECTION === */
+        .cta-section {
+            background: var(--gradient);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* === FOOTER === */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+                padding-left: 60px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <ul>
+            <li><a href="#overview">Vue d'ensemble</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#potentiel">Potentiel</a></li>
+            <li><a href="#financier">Analyse Financière</a></li>
+            <li><a href="#planning">Planning</a></li>
+            <li><a href="#plans">Plans</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>BLUE CREST</h1>
+            <p class="tagline">Complexe Multifonctionnel d'Excellence</p>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.9;">Un projet immobilier ambitieux alliant hospitalité, commerce et espaces de travail collaboratif</p>
+            <a href="#overview" class="cta">Découvrir le Projet</a>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview">
+        <div class="container">
+            <h2 class="section-title">Vue d'Ensemble du Projet</h2>
+            <p class="section-subtitle">Un concept innovant répondant aux besoins actuels du marché</p>
+            
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <div class="number">4</div>
+                    <h3>Niveaux</h3>
+                    <p>RDC + 3 étages optimisés pour une exploitation maximale</p>
+                </div>
+                <div class="overview-card">
+                    <div class="number">6</div>
+                    <h3>Fonctions Principales</h3>
+                    <p>Hôtel, Restaurant, Coworking, Spa, Boutique, Services</p>
+                </div>
+                <div class="overview-card">
+                    <div class="number">~3500m²</div>
+                    <h3>Surface Totale</h3>
+                    <p>Espaces optimisés pour rentabilité et confort</p>
+                </div>
+                <div class="overview-card">
+                    <div class="number">24/7</div>
+                    <h3>Exploitation</h3>
+                    <p>Revenus continus grâce à la diversité d'activités</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <h2 class="section-title">Chiffres Clés</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="number">30+</div>
+                    <div class="label">Chambres d'Hôtel</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">120+</div>
+                    <div class="label">Places Restaurant</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">50+</div>
+                    <div class="label">Postes Coworking</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">85%</div>
+                    <div class="label">Taux d'Occupation Projeté</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture">
+        <div class="container">
+            <h2 class="section-title">Conception Architecturale</h2>
+            <p class="section-subtitle">Design moderne et fonctionnel</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🏢 Rez-de-Chaussée</h3>
+                    <ul>
+                        <li>Hall d'entrée prestigieux avec double battant</li>
+                        <li>Accueil avec baie vitrée (4.5m x 2.2m)</li>
+                        <li>Restaurant 120+ places</li>
+                        <li>Espace coworking moderne</li>
+                        <li>Salle de massage / Spa</li>
+                        <li>Boutique souvenir</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🛏️ Étages Supérieurs</h3>
+                    <ul>
+                        <li>Chambres d'hôtel standard</li>
+                        <li>Suites premium</li>
+                        <li>Espaces communs par étage</li>
+                        <li>Circulation optimisée</li>
+                        <li>Éclairage naturel maximal</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>✨ Équipements Techniques</h3>
+                    <ul>
+                        <li>80+ portes (simple, double, coulissantes)</li>
+                        <li>Baies vitrées pour luminosité</li>
+                        <li>Mobilier sur mesure (100+ pièces)</li>
+                        <li>Systèmes modernes (climatisation, sécurité)</li>
+                        <li>Normes internationales respectées</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Potentiel Section -->
+    <section id="potentiel" class="stats">
+        <div class="container">
+            <h2 class="section-title">Potentiel de Marché</h2>
+            <p class="section-subtitle">Analyse du contexte et opportunités</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📈 Demande Croissante</h3>
+                    <p><strong>Tourisme d'affaires :</strong> Croissance de 15% annuelle dans la région</p>
+                    <p><strong>Nomades digitaux :</strong> Marché en expansion constante (+25% par an)</p>
+                    <p><strong>Événementiel :</strong> Manque d'espaces multifonctionnels de qualité</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Positionnement Unique</h3>
+                    <p><strong>Concept hybride :</strong> Premier complexe tout-en-un dans la zone</p>
+                    <p><strong>Qualité premium :</strong> Standards internationaux à prix compétitifs</p>
+                    <p><strong>Flexibilité :</strong> Adaptation aux besoins clients (courte/longue durée)</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💰 Sources de Revenus</h3>
+                    <p><strong>Hôtellerie :</strong> 60% des revenus projetés</p>
+                    <p><strong>Restauration :</strong> 20% des revenus</p>
+                    <p><strong>Coworking & Services :</strong> 15% des revenus</p>
+                    <p><strong>Boutique & Spa :</strong> 5% des revenus</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Section -->
+    <section id="financier" class="financial">
+        <div class="container">
+            <h2 class="section-title">Analyse Financière</h2>
+            <p class="section-subtitle">Projections et retour sur investissement</p>
+            
+            <div class="financial-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Poste</th>
+                            <th>Montant (€)</th>
+                            <th>Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Investissement Total</strong></td>
+                            <td class="highlight">2 800 000 €</td>
+                            <td>Construction + Équipement + Aménagement</td>
+                        </tr>
+                        <tr>
+                            <td>Terrain & Permis</td>
+                            <td>400 000 €</td>
+                            <td>Acquisition + Démarches administratives</td>
+                        </tr>
+                        <tr>
+                            <td>Construction</td>
+                            <td>1 800 000 €</td>
+                            <td>Gros œuvre + Corps d'état secondaires</td>
+                        </tr>
+                        <tr>
+                            <td>Équipements & Mobilier</td>
+                            <td>400 000 €</td>
+                            <td>Cuisine, mobilier, IT, sécurité</td>
+                        </tr>
+                        <tr>
+                            <td>Réserve & Imprévus</td>
+                            <td>200 000 €</td>
+                            <td>7% de marge de sécurité</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Revenus Annuels Projetés</strong></td>
+                            <td class="highlight">850 000 €</td>
+                            <td>À pleine capacité (Année 2+)</td>
+                        </tr>
+                        <tr>
+                            <td>Charges d'Exploitation</td>
+                            <td>340 000 €</td>
+                            <td>Personnel, énergie, maintenance (40%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bénéfice Net Annuel</strong></td>
+                            <td class="highlight">510 000 €</td>
+                            <td>EBITDA 60%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ROI (Retour sur Investissement)</strong></td>
+                            <td class="highlight">5.5 ans</td>
+                            <td>Rentabilité exceptionnelle</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 3rem; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                <h3 style="color: var(--secondary); margin-bottom: 1rem;">💡 Points Forts Financiers</h3>
+                <ul style="list-style: none; line-height: 2;">
+                    <li>✓ <strong>ROI de 5.5 ans</strong> - Excellent pour l'immobilier commercial</li>
+                    <li>✓ <strong>Flux de trésorerie positif</strong> dès la 2ème année</li>
+                    <li>✓ <strong>Diversification des revenus</strong> - Risque minimisé</li>
+                    <li>✓ <strong>Valorisation patrimoniale</strong> - Plus-value estimée à +40% sur 10 ans</li>
+                    <li>✓ <strong>Financement bancaire favorable</strong> - Secteur porteur, garanties solides</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planning Section -->
+    <section id="planning">
+        <div class="container">
+            <h2 class="section-title">Planning de Réalisation</h2>
+            <p class="section-subtitle">Calendrier détaillé sur 18 mois</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Phase 1 - Préparation</h3>
+                        <div class="duration">Mois 1-3</div>
+                        <p>Finalisation des études, permis de construire, sélection des entreprises, financement</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Phase 2 - Gros Œuvre</h3>
+                        <div class="duration">Mois 4-10</div>
+                        <p>Terrassement, fondations, structure, élévation des murs, toiture, étanchéité</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Phase 3 - Second Œuvre</h3>
+                        <div class="duration">Mois 11-15</div>
+                        <p>Cloisonnement, électricité, plomberie, climatisation, menuiseries, revêtements</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Phase 4 - Finitions & Équipements</h3>
+                        <div class="duration">Mois 16-17</div>
+                        <p>Peinture, mobilier, équipements cuisine, IT, sécurité, décoration</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Phase 5 - Lancement</h3>
+                        <div class="duration">Mois 18</div>
+                        <p>Formation du personnel, tests, marketing, inauguration, ouverture commerciale</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="plans" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Plans & Visualisations</h2>
+            <p class="section-subtitle">Découvrez le projet en détail</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="plans/image1.png" alt="Plan général">
+                    <div class="overlay"><span>Plan Général</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="plans/image2.png" alt="Plan RDC">
+                    <div class="overlay"><span>Rez-de-Chaussée</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="plans/image3.png" alt="Plan étage">
+                    <div class="overlay"><span>Étages Types</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="plans/image6.png" alt="Façade">
+                    <div class="overlay"><span>Façade Principale</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="plans/image7.png" alt="Coupe">
+                    <div class="overlay"><span>Coupe Technique</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="plans/image9.png" alt="Détails">
+                    <div class="overlay"><span>Détails Techniques</span></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="plans/" class="btn btn-primary">Voir tous les plans (24 documents)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2>Investissez dans l'Avenir</h2>
+            <p>Blue Crest représente une opportunité exceptionnelle d'investissement dans un secteur en pleine croissance</p>
+            <div class="cta-buttons">
+                <a href="mailto:contact@bluecrest.com" class="btn btn-primary">Demander une Réunion</a>
+                <a href="document-bleu-crest.pdf" class="btn btn-secondary" download>Télécharger le Dossier Complet</a>
+            </div>
+            
+            <div style="margin-top: 3rem; padding: 2rem; background: rgba(255,255,255,0.1); border-radius: 12px; backdrop-filter: blur(10px);">
+                <h3 style="margin-bottom: 1rem;">Contacts</h3>
+                <p><strong>Architecte Principal :</strong> MOUHAMED Ibn Aly GUINDO</p>
+                <p><strong>Email :</strong> contact@bluecrest.com</p>
+                <p><strong>Téléphone :</strong> +XXX XXX XXX XXX</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Blue Crest Project. Tous droits réservés.</p>
+        <p>Dossier Investisseur - Confidentiel</p>
+    </footer>
+
+    <script>
+        // Show navbar on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > window.innerHeight - 100) {
+                navbar.classList.add('visible');
+            } else {
+                navbar.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Crest — Rapport d'Avant-Projet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep: #0d1f3c;
+    --ocean: #1a3a5c;
+    --teal: #2a7a8c;
+    --gold: #c8a96e;
+    --gold-light: #e8cfa0;
+    --sand: #f5efe6;
+    --white: #fdfcfa;
+    --text: #1a2a3a;
+    --muted: #5a7080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(42,122,140,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(26,58,92,0.6) 0%, transparent 60%);
+  }
+
+  /* Animated waves */
+  .waves {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 180px;
+    overflow: hidden;
+  }
+  .wave {
+    position: absolute;
+    bottom: 0;
+    left: -100%;
+    width: 300%;
+    height: 100%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C200,100 400,20 600,60 C800,100 1000,20 1200,60 L1200,120 L0,120 Z' fill='%23fdfcfa'/%3E%3C/svg%3E") repeat-x bottom;
+    background-size: 50% 100%;
+    animation: wave-move 8s linear infinite;
+    opacity: 0.08;
+  }
+  .wave:nth-child(2) { animation-duration: 12s; animation-direction: reverse; opacity: 0.05; }
+  .wave:nth-child(3) { animation-duration: 6s; opacity: 0.15; bottom: -10px; }
+
+  @keyframes wave-move {
+    0% { left: -100%; }
+    100% { left: 0%; }
+  }
+
+  /* Stars / particles */
+  .particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.5); }
+  }
+
+  .hero-badge {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 1.5rem;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2.5rem auto;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 3rem;
+    animation: fadeUp 1s ease 1s both;
+  }
+
+  .hero-stat {
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .hero-stat strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-stat span {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--deep);
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  nav a {
+    display: block;
+    padding: 1rem 1.4rem;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.3s;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav a:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 7rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    animation: sectionReveal 0.6s ease both;
+  }
+
+  @keyframes sectionReveal {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.8rem;
+    font-weight: 400;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--teal); }
+
+  .title-bar {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 3rem;
+  }
+
+  /* ── EXECUTIVE SUMMARY ── */
+  .exec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .exec-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--ocean);
+    margin-bottom: 1.5rem;
+  }
+
+  .exec-body {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .kpi-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .kpi-card {
+    background: var(--navy);
+    color: white;
+    padding: 2rem 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+
+  .kpi-card:hover { transform: translateX(4px); }
+
+  .kpi-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .kpi-label {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ── HIGHLIGHTS ROW ── */
+  .highlights {
+    background: var(--navy);
+    padding: 5rem 0;
+  }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .highlight-item {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .highlight-item:last-child { border-right: none; }
+  .highlight-item:hover { background: rgba(42,122,140,0.15); }
+
+  .highlight-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .highlight-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .highlight-text {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── CONTENT BLOCKS ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  /* ── SUB SECTIONS ── */
+  .subsection {
+    margin-bottom: 3.5rem;
+  }
+
+  .subsection-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--ocean);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(42,122,140,0.2);
+  }
+
+  .subsection-body {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  /* ── ELEGANT LIST ── */
+  .elegant-list {
+    list-style: none;
+    margin: 1rem 0;
+  }
+
+  .elegant-list li {
+    padding: 0.45rem 0;
+    padding-left: 1.2rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .elegant-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    top: 0.55rem;
+  }
+
+  /* ── TAG CHIPS ── */
+  .chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(42,122,140,0.3);
+    color: var(--teal);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ── LEVELS TABLE ── */
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.08);
+    margin-top: 2rem;
+  }
+
+  .level-col {
+    background: var(--white);
+    padding: 1.8rem 1.4rem;
+    transition: background 0.3s;
+  }
+
+  .level-col:hover { background: var(--sand); }
+
+  .level-label {
+    font-size: 8px;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .level-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .level-items {
+    list-style: none;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ── FINANCIAL SECTION ── */
+  .finance-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--ocean) 100%);
+    padding: 7rem 0;
+  }
+
+  .finance-hero .section-label { color: var(--gold); }
+  .finance-hero .section-title { color: var(--white); }
+  .finance-hero .title-bar { background: linear-gradient(90deg, var(--gold), transparent); }
+
+  .cost-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .cost-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,169,110,0.2);
+    padding: 2rem 1.8rem;
+    text-align: center;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .cost-card:hover {
+    background: rgba(200,169,110,0.1);
+    border-color: rgba(200,169,110,0.4);
+  }
+
+  .cost-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .cost-label {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .budget-highlight {
+    text-align: center;
+    margin-top: 3rem;
+    padding: 3rem;
+    border: 1px solid rgba(200,169,110,0.3);
+    background: rgba(200,169,110,0.07);
+  }
+
+  .budget-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .budget-sub {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(200,169,110,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+    padding-left: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 0.4rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .timeline-duration {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-label {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── RISKS ── */
+  .risk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .risk-card {
+    border-top: 3px solid var(--teal);
+    padding: 2rem;
+    background: var(--sand);
+    transition: border-color 0.3s;
+  }
+
+  .risk-card:nth-child(2) { border-color: var(--gold); }
+  .risk-card:nth-child(3) { border-color: var(--ocean); }
+
+  .risk-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  /* ── CONCLUSION ── */
+  .conclusion {
+    background: var(--sand);
+    padding: 8rem 0;
+    text-align: center;
+  }
+
+  .conclusion-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ocean);
+    max-width: 750px;
+    margin: 0 auto 3rem;
+    line-height: 1.5;
+  }
+
+  .conclusion-points {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .conclusion-point {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .conclusion-point::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.7rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 3rem 0;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  footer p {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .exec-grid, .two-col { grid-template-columns: 1fr; }
+    .highlights-grid { grid-template-columns: 1fr 1fr; }
+    .three-col, .cost-grid, .risk-grid { grid-template-columns: 1fr; }
+    .levels-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .highlights-grid, .levels-grid { grid-template-columns: 1fr; }
+    .hero-meta { flex-wrap: wrap; gap: 1.5rem; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="particles" id="particles"></div>
+  <div style="position:relative; z-index:2; text-align:center; padding: 0 2rem;">
+    <p class="hero-badge">Rapport d'Avant-Projet · Complexe Hôtelier 5 Étoiles</p>
+    <h1 class="hero-title"><em>Blue Crest</em><br>Residences & Hotel</h1>
+    <p class="hero-subtitle">Première Ligne Maritime · Architecture Contemporaine</p>
+    <div class="hero-divider"></div>
+    <div class="hero-meta">
+      <div class="hero-stat"><strong>6 270</strong><span>m² de terrain</span></div>
+      <div class="hero-stat"><strong>17 000</strong><span>m² construits</span></div>
+      <div class="hero-stat"><strong>R+4</strong><span>niveaux</span></div>
+      <div class="hero-stat"><strong>5★</strong><span>standing</span></div>
+    </div>
+  </div>
+  <div class="waves">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#resume">Résumé</a>
+    <a href="#presentation">Présentation</a>
+    <a href="#site">Analyse du Site</a>
+    <a href="#programme">Programme</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#technique">Technique</a>
+    <a href="#finance">Finance</a>
+    <a href="#planning">Planning</a>
+    <a href="#risques">Risques</a>
+    <a href="#conclusion">Conclusion</a>
+  </div>
+</nav>
+
+<!-- SECTION 2 — RÉSUMÉ EXÉCUTIF -->
+<section class="section" id="resume">
+  <div class="container">
+    <p class="section-label reveal">02 — Résumé Exécutif</p>
+    <h2 class="section-title reveal">Un complexe hôtelier<br><em>de référence internationale</em></h2>
+    <div class="title-bar reveal"></div>
+    <div class="exec-grid">
+      <div class="reveal">
+        <p class="exec-lead">Un projet hybride 5★ en première ligne maritime, alliant exploitation hôtelière premium et résidences de luxe.</p>
+        <p class="exec-body">Le présent rapport porte sur la conception et la faisabilité d'un complexe hôtelier 5 étoiles avec résidences hôtelières de luxe, implanté en première ligne maritime sur un terrain de 6 270 m². La surface construite totale est estimée à environ 17 000 m², répartie sur R+4, conformément aux contraintes urbanistiques.<br><br>
+        Le modèle hybride retenu permet une réduction de l'exposition financière grâce à la vente partielle des résidences, une rentabilité opérationnelle durable via l'exploitation hôtelière, et une forte valorisation patrimoniale à long terme.</p>
+        <div class="chip-grid" style="margin-top:2rem;">
+          <span class="chip">≈ 100 clés hôtelières</span>
+          <span class="chip">≈ 50 résidences</span>
+          <span class="chip">Spa & Wellness</span>
+          <span class="chip">Rooftop Panoramique</span>
+          <span class="chip">Restaurant Gastronomique</span>
+        </div>
+      </div>
+      <div class="kpi-stack reveal">
+        <div class="kpi-card">
+          <div class="kpi-value">280 – 330M</div>
+          <div class="kpi-label">MAD — Budget prévisionnel (hors foncier)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">17 000 m²</div>
+          <div class="kpi-label">Surface construite totale estimée</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">≈ 36 mois</div>
+          <div class="kpi-label">Durée globale du projet (études + travaux)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<div class="highlights reveal">
+  <div class="container">
+    <div class="highlights-grid">
+      <div class="highlight-item">
+        <span class="highlight-icon">🏨</span>
+        <div class="highlight-num">100</div>
+        <div class="highlight-text">Chambres hôtelières</div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-icon">🏠</span>
+        <div class="highlight-num">50</div>
+        <div class="highlight-text">Résidences hôtelières</div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-icon">🍽️</span>
+        <div class="highlight-num">180</div>
+        <div class="highlight-text">Couverts restaurant</div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-icon">💆</span>
+        <div class="highlight-num">8</div>
+        <div class="highlight-text">Cabines Spa</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3 — PRÉSENTATION -->
+<section class="section" id="presentation">
+  <div class="container">
+    <p class="section-label reveal">03 — Présentation Générale</p>
+    <h2 class="section-title reveal">Contexte &<br><em>Objectifs du Projet</em></h2>
+    <div class="title-bar reveal"></div>
+    <div class="two-col">
+      <div>
+        <div class="subsection reveal">
+          <h3 class="subsection-title">3.1 Contexte et Objectifs</h3>
+          <p class="subsection-body">Le projet s'inscrit dans une dynamique de valorisation du littoral et de développement touristique haut de gamme.</p>
+          <ul class="elegant-list" style="margin-top:1rem;">
+            <li>Créer une destination hôtelière 5★ de référence</li>
+            <li>Attirer une clientèle internationale</li>
+            <li>Générer un actif immobilier à forte valeur patrimoniale</li>
+            <li>Développer un modèle économique équilibré (vente + exploitation)</li>
+          </ul>
+        </div>
+        <div class="subsection reveal">
+          <h3 class="subsection-title">3.2 Maître d'Ouvrage & Intervenants</h3>
+          <ul class="elegant-list">
+            <li>Architecte mandataire</li>
+            <li>Bureau d'études structure</li>
+            <li>Bureau d'études fluides</li>
+            <li>Géotechnicien</li>
+            <li>Bureau de contrôle</li>
+            <li>Coordinateur sécurité</li>
+            <li>Consultant hôtelier international</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="subsection reveal">
+          <h3 class="subsection-title">3.3 Localisation du Projet</h3>
+          <p class="subsection-body">Le terrain est situé en première ligne maritime, bénéficiant d'une vue directe sur l'océan, d'une façade sur boulevard structurant et d'une forte visibilité urbaine.</p>
+          <div style="margin-top:1.5rem; padding:2rem; background:var(--navy); color:white;">
+            <p style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">Accessibilité</p>
+            <ul class="elegant-list" style="color:rgba(255,255,255,0.6);">
+              <li style="color:rgba(255,255,255,0.6);">Accès principal depuis boulevard</li>
+              <li style="color:rgba(255,255,255,0.6);">Proximité zones urbaines et touristiques</li>
+              <li style="color:rgba(255,255,255,0.6);">Connectivité avec centre-ville</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4 — SITE -->
+<section class="section" id="site">
+  <div class="container">
+    <p class="section-label reveal">04 — Analyse du Site</p>
+    <h2 class="section-title reveal">Étude <em>foncière &<br>environnementale</em></h2>
+    <div class="title-bar reveal"></div>
+    <div class="three-col">
+      <div class="subsection reveal">
+        <h3 class="subsection-title">4.1 Situation Géographique</h3>
+        <ul class="elegant-list">
+          <li>Exposition directe sur l'océan Atlantique</li>
+          <li>Vue panoramique dégagée</li>
+          <li>Forte visibilité urbaine</li>
+          <li>Accessibilité principale depuis le boulevard</li>
+        </ul>
+        <p class="subsection-body" style="margin-top:1rem;">Référence foncière : <strong>36960C</strong></p>
+      </div>
+      <div class="subsection reveal">
+        <h3 class="subsection-title">4.2 Données Cadastrales</h3>
+        <ul class="elegant-list">
+          <li>Superficie : 6 270 m² (62,70 ares)</li>
+          <li>Géométrie irrégulière, allongée parallèlement au littoral</li>
+          <li>Limite maritime soumise à retrait réglementaire</li>
+          <li>Façade sur voie publique</li>
+        </ul>
+      </div>
+      <div class="subsection reveal">
+        <h3 class="subsection-title">4.3 Topographie</h3>
+        <ul class="elegant-list">
+          <li>Terrain relativement plat, légère déclivité vers la mer</li>
+          <li>Couches sableuses et rocheuses</li>
+          <li>Absence d'obstacles naturels majeurs</li>
+          <li>Ensoleillement optimal sud-ouest</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:2rem;">
+      <div class="subsection reveal">
+        <h3 class="subsection-title">4.4 Contraintes Réglementaires</h3>
+        <ul class="elegant-list">
+          <li>Hauteur maximale autorisée : R+4</li>
+          <li>Retrait obligatoire côté domaine public maritime</li>
+          <li>Respect des alignements côté boulevard</li>
+          <li>Stationnement conforme aux normes locales</li>
+          <li>Surface maximale estimée entre 16 000 et 17 500 m²</li>
+        </ul>
+      </div>
+      <div class="subsection reveal">
+        <h3 class="subsection-title">4.5 Étude Géotechnique</h3>
+        <p class="subsection-body">Une étude géotechnique G2 est fortement recommandée. Présence probable de roches et dunes, nappe phréatique potentiellement élevée.</p>
+        <ul class="elegant-list" style="margin-top:0.8rem;">
+          <li>Sous-sol déconseillé (coût et risque élevés)</li>
+          <li>Fondations superficielles renforcées préconisées</li>
+          <li>Béton haute durabilité (milieux marins)</li>
+          <li>Protection anticorrosion renforcée</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 — PROGRAMME -->
+<section class="section" id="programme">
+  <div class="container">
+    <p class="section-label reveal">05 — Programme Fonctionnel</p>
+    <h2 class="section-title reveal">Organisation<br><em>spatiale & capacités</em></h2>
+    <div class="title-bar reveal"></div>
+
+    <p class="reveal" style="font-size:0.9rem;color:var(--muted);max-width:650px;margin-bottom:3rem;">Le projet consiste en la réalisation d'un complexe hôtelier 5 étoiles intégré à des résidences hôtelières de luxe, sur environ 17 000 m² répartis sur R+4.</p>
+
+    <!-- Levels -->
+    <div class="levels-grid reveal">
+      <div class="level-col">
+        <div class="level-label">Niveau 0</div>
+        <div class="level-title">Rez-de-chaussée</div>
+        <ul class="level-items">
+          <li>Lobby double hauteur</li>
+          <li>Restaurant gastronomique</li>
+          <li>Espaces lounge</li>
+          <li>Accès principal</li>
+          <li>Parking intégré</li>
+          <li>Locaux techniques</li>
+        </ul>
+      </div>
+      <div class="level-col">
+        <div class="level-label">Niveaux 1–3</div>
+        <div class="level-title">R+1 à R+3</div>
+        <ul class="level-items">
+          <li>Chambres Deluxe</li>
+          <li>Junior Suites</li>
+          <li>Suites Exécutives</li>
+          <li>Résidences studios</li>
+          <li>Résidences 1 chambre</li>
+        </ul>
+      </div>
+      <div class="level-col">
+        <div class="level-label">Niveau 4</div>
+        <div class="level-title">R+4</div>
+        <ul class="level-items">
+          <li>Suites premium</li>
+          <li>Résidences 2 chambres</li>
+          <li>Résidences 3 chambres</li>
+          <li>Accès rooftop</li>
+        </ul>
+      </div>
+      <div class="level-col">
+        <div class="level-label">Toiture</div>
+        <div class="level-title">Rooftop</div>
+        <ul class="level-items">
+          <li>Piscine infinity</li>
+          <li>Rooftop lounge</li>
+          <li>Solarium</li>
+          <li>Espaces techniques</li>
+        </ul>
+      </div>
+      <div class="level-col">
+        <div class="level-label">Services</div>
+        <div class="level-title">Spa & Events</div>
+        <ul class="level-items">
+          <li>6–8 cabines soins</li>
+          <li>Piscine intérieure</li>
+          <li>Hammam & sauna</li>
+          <li>Salle conférence</li>
+          <li>Séminaires privés</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;padding:2rem;background:var(--sand);border-left:3px solid var(--gold);" class="reveal">
+      <p style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--teal);margin-bottom:0.5rem;">Surface totale estimée</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--navy);">≈ 17 400 m²</p>
+      <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem;">Taux d'occupation hôtelier cible : 60–70% — Clientèle internationale haut de gamme</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6 — ARCHITECTURE -->
+<section class="section" id="architecture">
+  <div class="container">
+    <p class="section-label reveal">06 — Concept Architectural</p>
+    <h2 class="section-title reveal">Une identité<br><em>maritime contemporaine</em></h2>
+    <div class="title-bar reveal"></div>
+    <div class="two-col">
+      <div>
+        <div class="subsection reveal">
+          <h3 class="subsection-title">6.1 Parti Architectural</h3>
+          <p class="subsection-body">Architecture contemporaine élégante, adaptée à un environnement maritime premium. Le bâtiment est orienté vers la mer pour maximiser les vues panoramiques. La volumétrie est travaillée en gradins côté mer.</p>
+          <ul class="elegant-list" style="margin-top:1rem;">
+            <li>Façades en pierre naturelle et béton traité anticorrosion</li>
+            <li>Garde-corps en verre feuilleté</li>
+            <li>Menuiseries aluminium thermolaqué haute résistance</li>
+            <li>Protection renforcée contre l'air salin</li>
+          </ul>
+        </div>
+        <div class="subsection reveal">
+          <h3 class="subsection-title">6.2 Volumétrie et Insertion Urbaine</h3>
+          <p class="subsection-body">Gabarit R+4 conforme aux règles urbanistiques. La façade côté boulevard affirme une présence institutionnelle, tandis que la façade côté mer privilégie la transparence, les terrasses et la continuité visuelle.</p>
+        </div>
+      </div>
+      <div>
+        <div class="subsection reveal">
+          <h3 class="subsection-title">6.3 Circulations et Flux</h3>
+          <ul class="elegant-list">
+            <li>Accès principal clients depuis le boulevard</li>
+            <li>Accès indépendant pour les résidences</li>
+            <li>Accès de service séparé pour la logistique</li>
+            <li>Noyaux ascenseurs clients + service</li>
+            <li>Escaliers de secours conformes ERP</li>
+          </ul>
+        </div>
+        <div class="subsection reveal">
+          <h3 class="subsection-title">6.4 Approche Bioclimatique</h3>
+          <ul class="elegant-list">
+            <li>Orientation optimisée pour l'ensoleillement naturel</li>
+            <li>Brise-soleil horizontaux</li>
+            <li>Balcons débordants</li>
+            <li>Vitrage à contrôle solaire</li>
+            <li>Terrasses végétalisées</li>
+            <li>Systèmes CVC à haut rendement</li>
+            <li>Gestion technique centralisée (GTB)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7 — TECHNIQUE -->
+<section class="section" id="technique">
+  <div class="container">
+    <p class="section-label reveal">07 — Études Techniques</p>
+    <h2 class="section-title reveal">Structure, fluides<br><em>& conformité réglementaire</em></h2>
+    <div class="title-bar reveal"></div>
+    <div class="three-col">
+      <div class="subsection reveal">
+        <h3 class="subsection-title">7.1 Structure</h3>
+        <p class="subsection-body">Béton armé adapté aux environnements marins (résistance aux chlorures), avec enrobage renforcé.</p>
+        <ul class="elegant-list" style="margin-top:0.8rem;">
+          <li>Poteaux et poutres en béton armé</li>
+          <li>Dalles pleines ou nervurées</li>
+          <li>Noyaux rigides intégrant escaliers et ascenseurs</li>
+          <li>Fondations : semelles isolées ou radier général</li>
+        </ul>
+      </div>
+      <div class="subsection reveal">
+        <h3 class="subsection-title">7.3 Installations Techniques</h3>
+        <p class="subsection-body" style="font-weight:500;margin-bottom:0.3rem;">CVC</p>
+        <ul class="elegant-list">
+          <li>Climatisation à haut rendement énergétique</li>
+          <li>Régulation indépendante par chambre</li>
+          <li>Traitement d'air spécifique spa/piscine</li>
+        </ul>
+        <p class="subsection-body" style="font-weight:500;margin:0.8rem 0 0.3rem;">Électricité</p>
+        <ul class="elegant-list">
+          <li>Alimentation principale sécurisée</li>
+          <li>Groupe électrogène de secours</li>
+          <li>Éclairage LED & GTB</li>
+        </ul>
+      </div>
+      <div class="subsection reveal">
+        <h3 class="subsection-title">7.4 & 7.5 Sécurité</h3>
+        <p class="subsection-body">Bâtiment classé ERP avec :</p>
+        <ul class="elegant-list" style="margin-top:0.8rem;">
+          <li>Escaliers encloisonnés</li>
+          <li>Désenfumage naturel ou mécanique</li>
+          <li>Détection incendie adressable</li>
+          <li>Sprinklers zones à risque</li>
+          <li>Accessibilité PMR intégrée</li>
+          <li>Chambres adaptées PMR</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8 — FINANCE -->
+<div class="finance-hero" id="finance">
+  <div class="container">
+    <p class="section-label reveal">08 — Estimation Financière</p>
+    <h2 class="section-title reveal">Budget <em>prévisionnel</em><br>& ratios au m²</h2>
+    <div class="title-bar reveal"></div>
+
+    <div class="budget-highlight reveal">
+      <span class="budget-amount">280 – 330 M MAD</span>
+      <span class="budget-sub">Fourchette globale prévisionnelle · Hors foncier et fiscalité</span>
+    </div>
+
+    <div class="cost-grid">
+      <div class="cost-card reveal">
+        <div class="cost-amount">17 500</div>
+        <div class="cost-label">MAD/m² — Coût moyen global</div>
+      </div>
+      <div class="cost-card reveal">
+        <div class="cost-amount">5 200</div>
+        <div class="cost-label">MAD/m² — Structure</div>
+      </div>
+      <div class="cost-card reveal">
+        <div class="cost-amount">3 800</div>
+        <div class="cost-label">MAD/m² — Fluides</div>
+      </div>
+      <div class="cost-card reveal">
+        <div class="cost-amount">3 000</div>
+        <div class="cost-label">MAD/m² — Finitions premium</div>
+      </div>
+      <div class="cost-card reveal">
+        <div class="cost-amount">17 000</div>
+        <div class="cost-label">m² de surface estimée</div>
+      </div>
+      <div class="cost-card reveal">
+        <div class="cost-amount">297,5 M</div>
+        <div class="cost-label">MAD — Estimation centrale (17 000 × 17 500)</div>
+      </div>
+    </div>
+
+    <p style="font-size:0.85rem;color:rgba(255,255,255,0.3);margin-top:2rem;text-align:center;" class="reveal">Le projet se positionne dans la fourchette haute du marché en raison du standing 5★ et de l'environnement maritime.</p>
+  </div>
+</div>
+
+<!-- SECTION 9 — PLANNING -->
+<section class="section" id="planning">
+  <div class="container">
+    <p class="section-label reveal">09 — Planning Prévisionnel</p>
+    <h2 class="section-title reveal">Phasage du<br><em>projet sur 36 mois</em></h2>
+    <div class="title-bar reveal"></div>
+    <div class="two-col">
+      <div class="reveal">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ocean);margin-bottom:1.5rem;font-weight:500;">Phase Études</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-duration">2 mois</div>
+            <div class="timeline-label">Avant-projet sommaire</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-duration">2–3 mois</div>
+            <div class="timeline-label">Avant-projet détaillé</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-duration">1 mois</div>
+            <div class="timeline-label">Dossier permis de construire</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-duration">2 mois</div>
+            <div class="timeline-label">Consultation entreprises</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-duration">6–8 mois</div>
+            <div class="timeline-label">Durée totale études</div>
+            <div class="timeline-desc">+ 6 mois d'instruction administrative (permis de construire, autorisations ERP)</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ocean);margin-bottom:1.5rem;font-weight:500;">Phase Travaux</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-duration">1 mois</div>
+            <div class="timeline-label">Installation chantier</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-duration">10–12 mois</div>
+            <div class="timeline-label">Gros œuvre</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-duration">8–10 mois</div>
+            <div class="timeline-label">Second œuvre & techniques</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-duration">4 mois</div>
+            <div class="timeline-label">Finitions & essais</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-duration">24–28 mois</div>
+            <div class="timeline-label">Durée totale chantier</div>
+            <div class="timeline-desc">Durée globale projet (études + travaux) : <strong>≈ 36 mois</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10 — RISQUES -->
+<section class="section" id="risques">
+  <div class="container">
+    <p class="section-label reveal">10 — Analyse des Risques</p>
+    <h2 class="section-title reveal">Contraintes &<br><em>facteurs de risque</em></h2>
+    <div class="title-bar reveal"></div>
+    <div class="risk-grid">
+      <div class="risk-card reveal">
+        <h3 class="risk-title">Risques Techniques</h3>
+        <ul class="elegant-list">
+          <li>Corrosion marine</li>
+          <li>Risque géotechnique (dunes, roches)</li>
+          <li>Contraintes de vent en zone littorale</li>
+          <li>Complexité des installations 5★</li>
+        </ul>
+        <p class="subsection-body" style="margin-top:1rem;font-style:italic;">Les solutions techniques prévues réduisent ces risques.</p>
+      </div>
+      <div class="risk-card reveal">
+        <h3 class="risk-title">Risques Financiers</h3>
+        <ul class="elegant-list">
+          <li>Variation du coût des matériaux</li>
+          <li>Délais administratifs prolongés</li>
+          <li>Évolution du marché hôtelier</li>
+        </ul>
+        <p class="subsection-body" style="margin-top:1rem;font-style:italic;">La vente des résidences réduit l'exposition financière initiale.</p>
+      </div>
+      <div class="risk-card reveal">
+        <h3 class="risk-title">Contraintes Réglementaires</h3>
+        <ul class="elegant-list">
+          <li>Respect strict du R+4</li>
+          <li>Retrait obligatoire côté mer</li>
+          <li>Normes ERP strictes</li>
+          <li>Normes accessibilité et sécurité incendie</li>
+        </ul>
+        <p class="subsection-body" style="margin-top:1rem;font-style:italic;">Le projet est conçu conforme dès la phase d'avant-projet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11 — CONCLUSION -->
+<div class="conclusion" id="conclusion">
+  <div class="container">
+    <p class="section-label reveal" style="text-align:center;">11 — Conclusion</p>
+    <p class="conclusion-quote reveal">
+      "Le projet peut devenir une référence architecturale et touristique du front de mer."
+    </p>
+    <div class="title-bar reveal" style="margin:0 auto 3rem;"></div>
+    <div class="conclusion-points reveal">
+      <span class="conclusion-point">Faisabilité technique et financière cohérente</span>
+      <span class="conclusion-point">Première ligne maritime — forte valorisation patrimoniale</span>
+      <span class="conclusion-point">Modèle hybride optimisé</span>
+      <span class="conclusion-point">17 000 m² — positionnement international</span>
+      <span class="conclusion-point">Référence architecturale du front de mer</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Blue Crest Residences & Hotel</div>
+  <p>Rapport d'Avant-Projet · Complexe Hôtelier 5★ · Première Ligne Maritime</p>
+</footer>
+
+<script>
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      top: ${Math.random()*80}%;
+      animation-delay: ${Math.random()*3}s;
+      animation-duration: ${2 + Math.random()*3}s;
+    `;
+    container.appendChild(p);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

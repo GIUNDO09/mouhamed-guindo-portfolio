@@ -1,0 +1,3242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Crest — Dossier Investisseur Complet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a4a6e;
+            --secondary: #2a7a8c;
+            --accent: #c8a96e;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --dark: #1a2a3a;
+            --light: #f5f9fc;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #0a4a6e 0%, #2a7a8c 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* === SIDEBAR NAVIGATION === */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--dark);
+            color: var(--white);
+            overflow-y: auto;
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            background: var(--gradient);
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .sidebar-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-header .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 0;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-section-title {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-left-color: var(--accent);
+        }
+
+        .nav-item.active {
+            background: rgba(200, 169, 110, 0.2);
+            border-left-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .nav-item .icon {
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* === MAIN CONTENT === */
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+            background: var(--light);
+        }
+
+        .content-section {
+            display: none;
+            padding: 3rem;
+            animation: fadeIn 0.5s;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === HERO === */
+        .hero-section {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 4rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,165.3C384,171,480,149,576,133.3C672,117,768,107,864,122.7C960,139,1056,181,1152,181.3C1248,181,1344,139,1392,117.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom repeat-x;
+            animation: wave 20s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { background-position-x: 0; }
+            100% { background-position-x: 1440px; }
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-stat {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-stat .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-stat .label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* === CARDS === */
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .card-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .card-header .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .badge-warning {
+            background: var(--warning);
+            color: var(--white);
+        }
+
+        .badge-info {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        /* === GRID LAYOUTS === */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* === STATS CARDS === */
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        .stat-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card .label {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .stat-card .sublabel {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        /* === TABLES === */
+        .table-container {
+            overflow-x: auto;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light);
+        }
+
+        th {
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: var(--light);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-highlight {
+            background: #fff3cd !important;
+            font-weight: 600;
+        }
+
+        .table-total {
+            background: var(--secondary) !important;
+            color: var(--white) !important;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* === PROGRESS BARS === */
+        .progress-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: width 1s ease;
+        }
+
+        /* === CHARTS (CSS-based) === */
+        .chart-container {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 300px;
+            padding: 1rem;
+            border-left: 2px solid var(--dark);
+            border-bottom: 2px solid var(--dark);
+        }
+
+        .bar {
+            flex: 1;
+            margin: 0 0.5rem;
+            background: var(--gradient);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .bar:hover {
+            opacity: 0.8;
+            transform: scaleY(1.05);
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        /* === PIE CHART === */
+        .pie-chart {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .pie-visual {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--primary) 0% 60%,
+                var(--secondary) 60% 80%,
+                var(--accent) 80% 95%,
+                var(--warning) 95% 100%
+            );
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .pie-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .pie-legend {
+            flex: 1;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .legend-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            margin-right: 1rem;
+        }
+
+        .legend-label {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .legend-value {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* === TIMELINE === */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 100px;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 41px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 3px var(--light);
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .timeline-date {
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* === IMAGE GALLERY === */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 74, 110, 0.9);
+            color: var(--white);
+            padding: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* === MODAL === */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* === TABS === */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--light);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: var(--dark);
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background: var(--light);
+        }
+
+        .tab.active {
+            border-bottom-color: var(--accent);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        /* === FEATURE LIST === */
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* === HIGHLIGHT BOXES === */
+        .highlight-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 5px solid var(--warning);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box.success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-left-color: var(--success);
+        }
+
+        .highlight-box.info {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            border-left-color: var(--secondary);
+        }
+
+        .highlight-box h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        .btn-accent:hover {
+            background: #b89760;
+            transform: translateY(-2px);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .content-section {
+                padding: 2rem 1rem;
+            }
+
+            .hero-section {
+                padding: 3rem 1.5rem;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                padding-left: 60px;
+            }
+
+            .timeline-dot {
+                left: 11px;
+            }
+
+            .pie-chart {
+                flex-direction: column;
+            }
+        }
+
+        /* === PRINT STYLES === */
+        @media print {
+            .sidebar,
+            .mobile-toggle {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .content-section {
+                display: block !important;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>BLUE CREST</h1>
+            <p class="subtitle">Dossier Investisseur 2026</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Présentation</div>
+                <div class="nav-item active" onclick="showSection('accueil')">
+                    <span class="icon">🏠</span>
+                    <span>Accueil</span>
+                </div>
+                <div class="nav-item" onclick="showSection('synthese')">
+                    <span class="icon">📊</span>
+                    <span>Synthèse Exécutive</span>
+                </div>
+                <div class="nav-item" onclick="showSection('vision')">
+                    <span class="icon">🎯</span>
+                    <span>Vision & Concept</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Projet</div>
+                <div class="nav-item" onclick="showSection('architecture')">
+                    <span class="icon">🏗️</span>
+                    <span>Architecture</span>
+                </div>
+                <div class="nav-item" onclick="showSection('espaces')">
+                    <span class="icon">📐</span>
+                    <span>Espaces & Surfaces</span>
+                </div>
+                <div class="nav-item" onclick="showSection('equipements')">
+                    <span class="icon">🔧</span>
+                    <span>Équipements</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Analyse</div>
+                <div class="nav-item" onclick="showSection('marche')">
+                    <span class="icon">📈</span>
+                    <span>Étude de Marché</span>
+                </div>
+                <div class="nav-item" onclick="showSection('financier')">
+                    <span class="icon">💰</span>
+                    <span>Analyse Financière</span>
+                </div>
+                <div class="nav-item" onclick="showSection('rentabilite')">
+                    <span class="icon">💎</span>
+                    <span>Rentabilité</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Réalisation</div>
+                <div class="nav-item" onclick="showSection('planning')">
+                    <span class="icon">📅</span>
+                    <span>Planning</span>
+                </div>
+                <div class="nav-item" onclick="showSection('equipe')">
+                    <span class="icon">👥</span>
+                    <span>Équipe Projet</span>
+                </div>
+                <div class="nav-item" onclick="showSection('risques')">
+                    <span class="icon">⚠️</span>
+                    <span>Risques & Mitigation</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Documents</div>
+                <div class="nav-item" onclick="showSection('plans')">
+                    <span class="icon">🖼️</span>
+                    <span>Plans (24)</span>
+                </div>
+                <div class="nav-item" onclick="showSection('contact')">
+                    <span class="icon">📞</span>
+                    <span>Contact</span>
+                </div>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- ACCUEIL -->
+        <section id="accueil" class="content-section active">
+            <div class="hero-section">
+                <h1>BLUE CREST</h1>
+                <p class="tagline">Complexe Multifonctionnel Premium</p>
+                <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto;">Un projet immobilier d'excellence alliant hôtellerie, restauration, espaces de coworking et services haut de gamme</p>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="number">2.8M€</div>
+                        <div class="label">Investissement Total</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="number">850K€</div>
+                        <div class="label">Revenus Annuels</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="number">5.5 ans</div>
+                        <div class="label">Retour sur Investissement</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="number">18 mois</div>
+                        <div class="label">Durée de Construction</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding: 3rem;">
+                <div class="card">
+                    <h2 style="color: var(--primary); margin-bottom: 2rem;">Pourquoi Blue Crest ?</h2>
+                    <div class="grid-3">
+                        <div class="stat-card">
+                            <div class="icon">🏆</div>
+                            <div class="number">1er</div>
+                            <div class="label">Concept Hybride</div>
+                            <div class="sublabel">Unique dans la région</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon">🌍</div>
+                            <div class="number">6</div>
+                            <div class="label">Activités Intégrées</div>
+                            <div class="sublabel">Revenus diversifiés</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon">⭐</div>
+                            <div class="number">4★</div>
+                            <div class="label">Standing Premium</div>
+                            <div class="sublabel">Normes internationales</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon">💼</div>
+                            <div class="number">85%</div>
+                            <div class="label">Taux d'Occupation</div>
+                            <div class="sublabel">Projection conservative</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon">📊</div>
+                            <div class="number">18%</div>
+                            <div class="label">ROI Annuel</div>
+                            <div class="sublabel">Rentabilité exceptionnelle</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon">🔒</div>
+                            <div class="number">Faible</div>
+                            <div class="label">Risque</div>
+                            <div class="sublabel">Diversification optimale</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SYNTHÈSE EXÉCUTIVE -->
+        <section id="synthese" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Synthèse Exécutive</h2>
+                    <span class="badge badge-success">Opportunité Exceptionnelle</span>
+                </div>
+
+                <div class="highlight-box success">
+                    <h4>💡 Résumé en 30 secondes</h4>
+                    <p>Blue Crest est un complexe multifonctionnel premium de 4 niveaux combinant hôtel 30+ chambres, restaurant 120 places, espace coworking 50 postes, spa, et boutique. Investissement de 2.8M€ pour un ROI de 5.5 ans avec revenus annuels de 850K€ et bénéfice net de 510K€.</p>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Points Clés</h3>
+                <div class="grid-2">
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--secondary);">✅ Forces</h4>
+                        <ul class="feature-list">
+                            <li>Concept unique et innovant</li>
+                            <li>Diversification des revenus (6 sources)</li>
+                            <li>Marché en forte croissance (+15% annuel)</li>
+                            <li>Emplacement stratégique</li>
+                            <li>Standards internationaux</li>
+                            <li>Équipe expérimentée</li>
+                            <li>ROI rapide (5.5 ans)</li>
+                            <li>Faible concurrence directe</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--secondary);">📊 Chiffres Clés</h4>
+                        <table style="width: 100%;">
+                            <tr>
+                                <td><strong>Surface Totale</strong></td>
+                                <td>~3,500 m²</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Niveaux</strong></td>
+                                <td>RDC + 3 étages</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chambres</strong></td>
+                                <td>30+</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Places Restaurant</strong></td>
+                                <td>120+</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Postes Coworking</strong></td>
+                                <td>50+</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Personnel</strong></td>
+                                <td>40-50 personnes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Durée Travaux</strong></td>
+                                <td>18 mois</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Financier en un Coup d'Œil</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Indicateur</th>
+                                <th>Valeur</th>
+                                <th>Commentaire</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Investissement Initial</td>
+                                <td><strong>2,800,000 €</strong></td>
+                                <td>Construction + Équipement + Réserves</td>
+                            </tr>
+                            <tr>
+                                <td>Revenus Annuels (Année 2+)</td>
+                                <td><strong>850,000 €</strong></td>
+                                <td>Taux occupation 85%</td>
+                            </tr>
+                            <tr>
+                                <td>Charges Exploitation</td>
+                                <td><strong>340,000 €</strong></td>
+                                <td>40% des revenus</td>
+                            </tr>
+                            <tr class="table-highlight">
+                                <td>Bénéfice Net Annuel</td>
+                                <td><strong>510,000 €</strong></td>
+                                <td>Marge 60%</td>
+                            </tr>
+                            <tr class="table-total">
+                                <td>ROI (Retour sur Investissement)</td>
+                                <td><strong>5.5 ans</strong></td>
+                                <td>18% de rentabilité annuelle</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISION & CONCEPT -->
+        <section id="vision" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Vision & Concept</h2>
+                    <span class="badge badge-info">Innovation</span>
+                </div>
+
+                <div class="highlight-box info">
+                    <h4>🎯 Notre Vision</h4>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">Créer le premier écosystème multifonctionnel de la région offrant une expérience complète : se loger, travailler, se restaurer, se détendre et se ressourcer dans un seul et même lieu premium.</p>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Le Concept Blue Crest</h3>
+                <div class="grid-2">
+                    <div class="card" style="border-left: 4px solid var(--primary);">
+                        <h4>🏨 Hôtellerie Premium</h4>
+                        <p><strong>30+ chambres</strong> standard et suites avec confort international</p>
+                        <ul class="feature-list">
+                            <li>Design contemporain et élégant</li>
+                            <li>Équipements modernes (Smart TV, WiFi fibre)</li>
+                            <li>Service personnalisé 24/7</li>
+                            <li>Room service intégré</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--secondary);">
+                        <h4>🍽️ Restauration d'Excellence</h4>
+                        <p><strong>120+ places</strong> offrant une expérience culinaire unique</p>
+                        <ul class="feature-list">
+                            <li>Cuisine internationale et locale</li>
+                            <li>Chef expérimenté</li>
+                            <li>Ambiance raffinée</li>
+                            <li>Service traiteur & événements</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--accent);">
+                        <h4>💼 Coworking Moderne</h4>
+                        <p><strong>50+ postes</strong> pour entrepreneurs et nomades digitaux</p>
+                        <ul class="feature-list">
+                            <li>Espaces flexibles (open-space, bureaux privés)</li>
+                            <li>Connexion ultra-rapide</li>
+                            <li>Salles de réunion équipées</li>
+                            <li>Communauté active</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--success);">
+                        <h4>💆 Spa & Bien-être</h4>
+                        <p>Espace détente avec <strong>massages</strong> et soins</p>
+                        <ul class="feature-list">
+                            <li>Salles de massage professionnelles</li>
+                            <li>Soins personnalisés</li>
+                            <li>Ambiance zen et relaxante</li>
+                            <li>Produits premium</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Répartition des Revenus</h3>
+                <div class="chart-container">
+                    <div class="pie-chart">
+                        <div class="pie-visual">
+                            <div class="pie-center">100%</div>
+                        </div>
+                        <div class="pie-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--primary);"></div>
+                                <div>
+                                    <div class="legend-label">Hôtellerie</div>
+                                    <div class="legend-value">60% - 510,000€/an</div>
+                                </div>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--secondary);"></div>
+                                <div>
+                                    <div class="legend-label">Restauration</div>
+                                    <div class="legend-value">20% - 170,000€/an</div>
+                                </div>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--accent);"></div>
+                                <div>
+                                    <div class="legend-label">Coworking & Services</div>
+                                    <div class="legend-value">15% - 127,500€/an</div>
+                                </div>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--warning);"></div>
+                                <div>
+                                    <div class="legend-label">Boutique & Spa</div>
+                                    <div class="legend-value">5% - 42,500€/an</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section id="architecture" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Architecture & Design</h2>
+                    <span class="badge badge-info">Conception Moderne</span>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('archi-general')">Vue Générale</button>
+                    <button class="tab" onclick="showTab('archi-rdc')">Rez-de-Chaussée</button>
+                    <button class="tab" onclick="showTab('archi-etages')">Étages</button>
+                    <button class="tab" onclick="showTab('archi-facade')">Façades</button>
+                </div>
+
+                <div id="archi-general" class="tab-content active">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Concept Architectural</h3>
+                    <div class="grid-2">
+                        <div>
+                            <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                                Blue Crest est conçu selon une approche architecturale moderne privilégiant la luminosité, la fluidité des espaces et l'efficacité fonctionnelle. Le bâtiment s'organise sur 4 niveaux avec une circulation optimisée et une séparation intelligente des flux.
+                            </p>
+                            <h4 style="margin-bottom: 1rem; color: var(--secondary);">Principes Directeurs</h4>
+                            <ul class="feature-list">
+                                <li><strong>Luminosité naturelle maximale</strong> - Grandes baies vitrées</li>
+                                <li><strong>Circulations fluides</strong> - Séparation clients/service</li>
+                                <li><strong>Modularité</strong> - Espaces adaptables</li>
+                                <li><strong>Efficacité énergétique</strong> - Isolation performante</li>
+                                <li><strong>Accessibilité</strong> - Normes PMR respectées</li>
+                                <li><strong>Sécurité</strong> - Normes incendie et évacuation</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stat-card" style="margin-bottom: 1rem;">
+                                <h4 style="color: var(--primary);">📐 Dimensions</h4>
+                                <table style="width: 100%; margin-top: 1rem;">
+                                    <tr><td>Surface totale</td><td><strong>~3,500 m²</strong></td></tr>
+                                    <tr><td>Emprise au sol</td><td><strong>~900 m²</strong></td></tr>
+                                    <tr><td>Hauteur totale</td><td><strong>~16 m</strong></td></tr>
+                                    <tr><td>Sous plafond</td><td><strong>3.2 m (RDC)</strong></td></tr>
+                                    <tr><td>Sous plafond</td><td><strong>2.8 m (étages)</strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="highlight-box">
+                                <h4>🏆 Certifications Visées</h4>
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li>✓ Normes internationales hôtelières</li>
+                                    <li>✓ Accessibilité PMR</li>
+                                    <li>✓ Sécurité incendie ERP</li>
+                                    <li>✓ Efficacité énergétique BBC</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="archi-rdc" class="tab-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Rez-de-Chaussée - Espaces Publics</h3>
+                    <p style="font-size: 1.05rem; margin-bottom: 2rem;">Le RDC concentre les activités publiques et commerciales : accueil, restaurant, coworking, spa et boutique. Design soigné avec grandes hauteurs sous plafond (3.2m) pour une impression d'espace et de prestige.</p>
+                    
+                    <div class="grid-2">
+                        <div class="card" style="background: var(--light);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">🚪 Hall d'Entrée</h4>
+                            <ul class="feature-list">
+                                <li>Double battant 1.5m x 2.2m</li>
+                                <li>Hauteur imposante et accueillante</li>
+                                <li>Réception design intégrée</li>
+                                <li>Éclairage indirect et spots</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="background: var(--light);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">👔 Accueil</h4>
+                            <ul class="feature-list">
+                                <li>Baie vitrée 4.5m x 2.2m</li>
+                                <li>Bureau d'accueil sur mesure</li>
+                                <li>4 chaises confort</li>
+                                <li>Système informatique intégré</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="background: var(--light);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">🍽️ Restaurant</h4>
+                            <ul class="feature-list">
+                                <li>Capacité 120+ couverts</li>
+                                <li>4 doubles battants 1.5m accès</li>
+                                <li>Tables variées (2, 4, 5, 8 places)</li>
+                                <li>Cuisine professionnelle adjacente</li>
+                                <li>Terrasse extérieure possible</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="background: var(--light);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">💼 Espace Coworking</h4>
+                            <ul class="feature-list">
+                                <li>50+ postes de travail</li>
+                                <li>5 bureaux individuels</li>
+                                <li>Salles de réunion vitrées</li>
+                                <li>Portes coulissantes pour flexibilité</li>
+                                <li>WiFi fibre optique</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="background: var(--light);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">💆 Salle de Massage</h4>
+                            <ul class="feature-list">
+                                <li>Baie vitrée 2.5m (vue jardin)</li>
+                                <li>Porte coulissante 2m</li>
+                                <li>Ambiance zen et calme</li>
+                                <li>Équipements professionnels</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="background: var(--light);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">🛍️ Boutique Souvenir</h4>
+                            <ul class="feature-list">
+                                <li>Baie vitrée 2.5m sur rue</li>
+                                <li>Vitrine attractive</li>
+                                <li>Produits locaux et artisanaux</li>
+                                <li>Point de vente accessoire</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box success" style="margin-top: 2rem;">
+                        <h4>✨ Points Forts du RDC</h4>
+                        <div class="grid-3">
+                            <div>🌞 <strong>Luminosité exceptionnelle</strong><br>Grandes baies vitrées partout</div>
+                            <div>🚶 <strong>Circulation optimale</strong><br>Flux visiteurs bien pensés</div>
+                            <div>🎨 <strong>Design cohérent</strong><br>Harmonie visuelle globale</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="archi-etages" class="tab-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Étages 1, 2 et 3 - Hébergement</h3>
+                    <p style="font-size: 1.05rem; margin-bottom: 2rem;">Les trois étages supérieurs sont dédiés aux chambres d'hôtel. Configuration optimisée avec couloir central desservant les chambres de part et d'autre. Hauteur sous plafond 2.8m pour confort optimal.</p>
+                    
+                    <div class="grid-2">
+                        <div>
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">🛏️ Chambres Standard</h4>
+                            <ul class="feature-list">
+                                <li>Surface moyenne : 22-25 m²</li>
+                                <li>Lit double ou twin selon demande</li>
+                                <li>Salle de bain privative complète</li>
+                                <li>Bureau et espace rangement</li>
+                                <li>Smart TV et WiFi</li>
+                                <li>Climatisation individuelle</li>
+                                <li>Coffre-fort</li>
+                                <li>Vue ville ou jardin</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">👑 Suites Premium</h4>
+                            <ul class="feature-list">
+                                <li>Surface : 35-40 m²</li>
+                                <li>Chambre séparée + salon</li>
+                                <li>Salle de bain luxe avec baignoire</li>
+                                <li>Espace de travail dédié</li>
+                                <li>Équipements haut de gamme</li>
+                                <li>Mini-bar</li>
+                                <li>Balcon privé (selon étage)</li>
+                                <li>Service VIP inclus</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 style="margin: 2rem 0 1rem; color: var(--secondary);">📊 Répartition par Étage</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Étage</th>
+                                    <th>Chambres Standard</th>
+                                    <th>Suites</th>
+                                    <th>Total</th>
+                                    <th>Espaces Communs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Étage 1</strong></td>
+                                    <td>8</td>
+                                    <td>2</td>
+                                    <td>10</td>
+                                    <td>Salon lecture</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Étage 2</strong></td>
+                                    <td>9</td>
+                                    <td>2</td>
+                                    <td>11</td>
+                                    <td>Espace fitness</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Étage 3</strong></td>
+                                    <td>8</td>
+                                    <td>2</td>
+                                    <td>10</td>
+                                    <td>Terrasse panoramique</td>
+                                </tr>
+                                <tr class="table-total">
+                                    <td><strong>TOTAL</strong></td>
+                                    <td><strong>25</strong></td>
+                                    <td><strong>6</strong></td>
+                                    <td><strong>31</strong></td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 2rem;">
+                        <h4>💡 Design des Chambres</h4>
+                        <p>Inspiration contemporaine avec touches locales. Palette de couleurs apaisante (bleus, blancs, beiges). Matériaux nobles (bois, textiles naturels). Éclairage indirect et modulable. Isolation acoustique renforcée pour confort maximal.</p>
+                    </div>
+                </div>
+
+                <div id="archi-facade" class="tab-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Façades & Extérieurs</h3>
+                    <div class="grid-2">
+                        <div>
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">🏛️ Façade Principale</h4>
+                            <ul class="feature-list">
+                                <li>Architecture moderne épurée</li>
+                                <li>Grandes baies vitrées au RDC</li>
+                                <li>Balcons filants aux étages</li>
+                                <li>Garde-corps design en métal/verre</li>
+                                <li>Éclairage architectural nocturne</li>
+                                <li>Enseigne lumineuse "Blue Crest"</li>
+                                <li>Auvent d'entrée élégant</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">🌳 Aménagements Extérieurs</h4>
+                            <ul class="feature-list">
+                                <li>Jardin d'accueil paysagé</li>
+                                <li>Terrasse restaurant extérieure</li>
+                                <li>Parking visiteurs (20+ places)</li>
+                                <li>Éclairage paysager</li>
+                                <li>Zone livraisons discrète</li>
+                                <li>Local technique isolé</li>
+                                <li>Accès PMR sécurisé</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 style="margin: 2rem 0 1rem; color: var(--secondary);">🎨 Matériaux</h4>
+                    <div class="grid-3">
+                        <div class="stat-card">
+                            <div class="icon">🧱</div>
+                            <div class="label">Structure</div>
+                            <div class="sublabel">Béton armé + Maçonnerie</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon">🪟</div>
+                            <div class="label">Menuiseries</div>
+                            <div class="sublabel">Aluminium double vitrage</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon">🎨</div>
+                            <div class="label">Revêtements</div>
+                            <div class="sublabel">Enduit moderne + Bardage</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESPACES & SURFACES -->
+        <section id="espaces" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Espaces & Surfaces Détaillées</h2>
+                    <span class="badge badge-info">Optimisation Maximale</span>
+                </div>
+
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Répartition des Surfaces</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Zone</th>
+                                <th>Surface (m²)</th>
+                                <th>% Total</th>
+                                <th>Usage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Hébergement (31 chambres)</strong></td>
+                                <td>775</td>
+                                <td>22%</td>
+                                <td>Chambres + SDB</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Restaurant + Cuisine</strong></td>
+                                <td>450</td>
+                                <td>13%</td>
+                                <td>Salle + Cuisine pro</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Coworking</strong></td>
+                                <td>350</td>
+                                <td>10%</td>
+                                <td>Open space + Bureaux</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Spa & Massage</strong></td>
+                                <td>120</td>
+                                <td>3%</td>
+                                <td>Salles de soins</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Boutique</strong></td>
+                                <td>60</td>
+                                <td>2%</td>
+                                <td>Vente + Stock</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Accueil & Hall</strong></td>
+                                <td>150</td>
+                                <td>4%</td>
+                                <td>Réception + Attente</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Circulations</strong></td>
+                                <td>700</td>
+                                <td>20%</td>
+                                <td>Couloirs + Escaliers + Ascenseur</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Espaces Communs</strong></td>
+                                <td>280</td>
+                                <td>8%</td>
+                                <td>Salons + Terrasses</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Techniques & Services</strong></td>
+                                <td>315</td>
+                                <td>9%</td>
+                                <td>Stockage + Lingerie + Technique</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Personnel</strong></td>
+                                <td>300</td>
+                                <td>9%</td>
+                                <td>Vestiaires + Bureaux admin</td>
+                            </tr>
+                            <tr class="table-total">
+                                <td><strong>TOTAL</strong></td>
+                                <td><strong>3,500 m²</strong></td>
+                                <td><strong>100%</strong></td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin: 2rem 0 1.5rem; color: var(--primary);">Visualisation des Surfaces</h3>
+                <div class="chart-container">
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 78%;">
+                            <div class="bar-value">775m²</div>
+                            <div class="bar-label">Chambres</div>
+                        </div>
+                        <div class="bar" style="height: 45%;">
+                            <div class="bar-value">450m²</div>
+                            <div class="bar-label">Restaurant</div>
+                        </div>
+                        <div class="bar" style="height: 35%;">
+                            <div class="bar-value">350m²</div>
+                            <div class="bar-label">Coworking</div>
+                        </div>
+                        <div class="bar" style="height: 70%;">
+                            <div class="bar-value">700m²</div>
+                            <div class="bar-label">Circulations</div>
+                        </div>
+                        <div class="bar" style="height: 28%;">
+                            <div class="bar-value">280m²</div>
+                            <div class="bar-label">Communs</div>
+                        </div>
+                        <div class="bar" style="height: 32%;">
+                            <div class="bar-value">315m²</div>
+                            <div class="bar-label">Technique</div>
+                        </div>
+                        <div class="bar" style="height: 30%;">
+                            <div class="bar-value">300m²</div>
+                            <div class="bar-label">Personnel</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box success" style="margin-top: 2rem;">
+                    <h4>✅ Optimisation des Espaces</h4>
+                    <p>La répartition privilégie les espaces générateurs de revenus (40% pour hébergement + restaurant + coworking) tout en maintenant un excellent niveau de confort avec des circulations généreuses (20%) et des espaces communs de qualité (8%).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÉQUIPEMENTS -->
+        <section id="equipements" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Équipements & Mobilier</h2>
+                    <span class="badge badge-info">Décompte Complet</span>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('equip-portes')">Portes</button>
+                    <button class="tab" onclick="showTab('equip-fenetres')">Fenêtres</button>
+                    <button class="tab" onclick="showTab('equip-mobilier')">Mobilier</button>
+                    <button class="tab" onclick="showTab('equip-technique')">Technique</button>
+                </div>
+
+                <div id="equip-portes" class="tab-content active">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">🚪 Décompte des Portes</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Zone</th>
+                                    <th>Type de Porte</th>
+                                    <th>Dimension</th>
+                                    <th>Quantité</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-highlight">
+                                    <td colspan="4"><strong>REZ-DE-CHAUSSÉE</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Hall d'Entrée</td>
+                                    <td>Double Battant</td>
+                                    <td>1.5 x 2.2m</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Accueil</td>
+                                    <td>Baie Vitrée</td>
+                                    <td>4.5 x 2.2m</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Accueil</td>
+                                    <td>Porte Simple</td>
+                                    <td>0.9 x 2.2m</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Accueil</td>
+                                    <td>Porte Simple</td>
+                                    <td>0.7 x 2.1m</td>
+                                    <td>4</td>
+                                </tr>
+                                <tr>
+                                    <td>Restaurant</td>
+                                    <td>Double Battant</td>
+                                    <td>1.5 x 2.2m</td>
+                                    <td>4</td>
+                                </tr>
+                                <tr>
+                                    <td>Restaurant</td>
+                                    <td>Porte Simple</td>
+                                    <td>0.9 x 2.2m</td>
+                                    <td>3</td>
+                                </tr>
+                                <tr>
+                                    <td>Restaurant</td>
+                                    <td>Porte Simple</td>
+                                    <td>0.8 x 2.2m</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Restaurant</td>
+                                    <td>Porte Simple</td>
+                                    <td>0.7 x 2.1m</td>
+                                    <td>8</td>
+                                </tr>
+                                <tr>
+                                    <td>Salle de Massage</td>
+                                    <td>Baie Vitrée</td>
+                                    <td>2.5 x 2.2m</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Salle de Massage</td>
+                                    <td>Porte Coulissante</td>
+                                    <td>2.0 x 2.2m</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Espace Coworking</td>
+                                    <td>Double Battant</td>
+                                    <td>1.5 x 2.2m</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Espace Coworking</td>
+                                    <td>Porte Simple</td>
+                                    <td>0.7 x 2.1m</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>Espace Coworking</td>
+                                    <td>Porte Coulissante</td>
+                                    <td>0.9 x 2.2m</td>
+                                    <td>5</td>
+                                </tr>
+                                <tr>
+                                    <td>Espace Coworking</td>
+                                    <td>Porte Coulissante</td>
+                                    <td>0.7 x 2.1m</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>Espace Coworking</td>
+                                    <td>Porte Coulissante</td>
+                                    <td>2.5 x 2.2m</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Boutique Souvenir</td>
+                                    <td>Baie Vitrée</td>
+                                    <td>2.5 x 2.2m</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr class="table-total">
+                                    <td colspan="3"><strong>SOUS-TOTAL RDC</strong></td>
+                                    <td><strong>37</strong></td>
+                                </tr>
+                                <tr class="table-highlight">
+                                    <td colspan="4"><strong>ÉTAGES (estimation)</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Chambres</td>
+                                    <td>Porte Chambre</td>
+                                    <td>0.9 x 2.1m</td>
+                                    <td>31</td>
+                                </tr>
+                                <tr>
+                                    <td>Salles de Bain</td>
+                                    <td>Porte SDB</td>
+                                    <td>0.8 x 2.0m</td>
+                                    <td>31</td>
+                                </tr>
+                                <tr>
+                                    <td>Services</td>
+                                    <td>Portes Diverses</td>
+                                    <td>Variées</td>
+                                    <td>15</td>
+                                </tr>
+                                <tr class="table-total">
+                                    <td colspan="3"><strong>TOTAL GÉNÉRAL</strong></td>
+                                    <td><strong>114 portes</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="equip-fenetres" class="tab-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">🪟 Fenêtres & Baies Vitrées</h3>
+                    <div class="grid-2">
+                        <div class="stat-card">
+                            <div class="icon">☀️</div>
+                            <div class="number">80+</div>
+                            <div class="label">Fenêtres Standard</div>
+                            <div class="sublabel">Chambres et bureaux</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon">🌟</div>
+                            <div class="number">15</div>
+                            <div class="label">Baies Vitrées</div>
+                            <div class="sublabel">Espaces publics RDC</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon">🔒</div>
+                            <div class="number">100%</div>
+                            <div class="label">Double Vitrage</div>
+                            <div class="sublabel">Isolation thermique et phonique</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon">🎨</div>
+                            <div class="number">Alu</div>
+                            <div class="label">Menuiseries</div>
+                            <div class="sublabel">Finition moderne</div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 2rem;">
+                        <h4>💡 Caractéristiques des Menuiseries</h4>
+                        <ul class="feature-list">
+                            <li>Coefficient thermique performant (Uw < 1.4)</li>
+                            <li>Affaiblissement acoustique renforcé (>35 dB)</li>
+                            <li>Ouverture oscillo-battante pour chambres</li>
+                            <li>Stores électriques intégrés (espaces publics)</li>
+                            <li>Volets roulants pour chambres</li>
+                            <li>Film de protection solaire</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="equip-mobilier" class="tab-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">🪑 Mobilier Complet</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Zone</th>
+                                    <th>Type de Meuble</th>
+                                    <th>Quantité</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-highlight">
+                                    <td colspan="3"><strong>ACCUEIL</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Accueil</td>
+                                    <td>Table d'Accueil</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Accueil</td>
+                                    <td>Chaise</td>
+                                    <td>4</td>
+                                </tr>
+                                <tr class="table-highlight">
+                                    <td colspan="3"><strong>SERVICE</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Service</td>
+                                    <td>Armoire</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>Service</td>
+                                    <td>Canapé 2 Places</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Service</td>
+                                    <td>Table Ronde</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr class="table-highlight">
+                                    <td colspan="3"><strong>ESPACE COWORKING</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Table Bureau</td>
+                                    <td>5</td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Chaise Bureau</td>
+                                    <td>5</td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Table 4 Places</td>
+                                    <td>8</td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Chaise</td>
+                                    <td>32 (=4×8)</td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Table Ronde 5 Places</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Chaise</td>
+                                    <td>10</td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Table Ronde 8 Places</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Chaise</td>
+                                    <td>8</td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Table 2 Places</td>
+                                    <td>9</td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Chaise</td>
+                                    <td>18 (=9×2)</td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Table Accueil 1 Place</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Coworking</td>
+                                    <td>Chaise</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr class="table-highlight">
+                                    <td colspan="3"><strong>CHAMBRES (31 unités)</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Chambres</td>
+                                    <td>Lit Double/Twin</td>
+                                    <td>31</td>
+                                </tr>
+                                <tr>
+                                    <td>Chambres</td>
+                                    <td>Table de Nuit</td>
+                                    <td>62 (2 par chambre)</td>
+                                </tr>
+                                <tr>
+                                    <td>Chambres</td>
+                                    <td>Armoire</td>
+                                    <td>31</td>
+                                </tr>
+                                <tr>
+                                    <td>Chambres</td>
+                                    <td>Bureau + Chaise</td>
+                                    <td>31</td>
+                                </tr>
+                                <tr>
+                                    <td>Chambres</td>
+                                    <td>Fauteuil</td>
+                                    <td>31</td>
+                                </tr>
+                                <tr>
+                                    <td>Chambres</td>
+                                    <td>Smart TV</td>
+                                    <td>31</td>
+                                </tr>
+                                <tr class="table-total">
+                                    <td colspan="2"><strong>TOTAL</strong></td>
+                                    <td><strong>300+ meubles</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="highlight-box success" style="margin-top: 2rem;">
+                        <h4>✨ Mobilier Sur Mesure</h4>
+                        <p>L'ensemble du mobilier est sélectionné pour allier design contemporain, confort et durabilité. Fournisseurs professionnels spécialisés hôtellerie et contract. Budget mobilier inclus dans l'investissement global (400K€).</p>
+                    </div>
+                </div>
+
+                <div id="equip-technique" class="tab-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">⚙️ Équipements Techniques</h3>
+                    <div class="grid-2">
+                        <div class="card" style="border-left: 4px solid var(--primary);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">🔌 Électricité</h4>
+                            <ul class="feature-list">
+                                <li>Installation conformes NF C 15-100</li>
+                                <li>Éclairage LED basse consommation</li>
+                                <li>Système de gestion centralisé (BMS)</li>
+                                <li>Détection présence (couloirs, espaces communs)</li>
+                                <li>Prises USB intégrées (chambres, coworking)</li>
+                                <li>Onduleurs et groupes de secours</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="border-left: 4px solid var(--secondary);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">❄️ Climatisation</h4>
+                            <ul class="feature-list">
+                                <li>Système VRV multi-split</li>
+                                <li>Climatisation individuelle par chambre</li>
+                                <li>Contrôle centralisé espaces publics</li>
+                                <li>Ventilation double flux (coworking)</li>
+                                <li>Extraction VMC (SDB, cuisines)</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="border-left: 4px solid var(--accent);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">💧 Plomberie</h4>
+                            <ul class="feature-list">
+                                <li>Réseau eau chaude/froide complet</li>
+                                <li>Chauffe-eau solaire + appoint</li>
+                                <li>31 salles de bain complètes</li>
+                                <li>Cuisine professionnelle équipée</li>
+                                <li>Évacuation eaux usées/pluviales</li>
+                                <li>Adoucisseur d'eau</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="border-left: 4px solid var(--success);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">🌐 IT & Réseaux</h4>
+                            <ul class="feature-list">
+                                <li>Fibre optique (500 Mbps+)</li>
+                                <li>WiFi 6 haute performance</li>
+                                <li>Câblage structuré catégorie 6A</li>
+                                <li>Serveur local + Cloud backup</li>
+                                <li>PMS (Property Management System)</li>
+                                <li>Domotique intégrée</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="border-left: 4px solid var(--warning);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">🔒 Sécurité</h4>
+                            <ul class="feature-list">
+                                <li>Vidéosurveillance 24/7 (20+ caméras)</li>
+                                <li>Contrôle d'accès par badge</li>
+                                <li>Serrures électroniques chambres</li>
+                                <li>Alarme incendie + Désenfumage</li>
+                                <li>Extincteurs et RIA</li>
+                                <li>Éclairage de sécurité BAES</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="border-left: 4px solid var(--danger);">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">🛗 Ascenseur</h4>
+                            <ul class="feature-list">
+                                <li>Ascenseur 8 personnes (630 kg)</li>
+                                <li>Accès RDC + 3 étages</li>
+                                <li>Normes PMR respectées</li>
+                                <li>Maintenance contrat</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÉTUDE DE MARCHÉ -->
+        <section id="marche" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Étude de Marché</h2>
+                    <span class="badge badge-success">Opportunité Forte</span>
+                </div>
+
+                <div class="highlight-box info">
+                    <h4>📈 Contexte Favorable</h4>
+                    <p style="font-size: 1.05rem;">Le marché de l'hôtellerie et des espaces de coworking connaît une croissance exceptionnelle portée par le tourisme d'affaires (+15% annuel), l'essor des nomades digitaux (+25% annuel) et la demande croissante d'espaces de travail flexibles.</p>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Analyse de la Demande</h3>
+                <div class="grid-3">
+                    <div class="stat-card">
+                        <div class="icon">✈️</div>
+                        <div class="number">+15%</div>
+                        <div class="label">Tourisme d'Affaires</div>
+                        <div class="sublabel">Croissance annuelle région</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon">💻</div>
+                        <div class="number">+25%</div>
+                        <div class="label">Nomades Digitaux</div>
+                        <div class="sublabel">Marché en explosion</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon">🏢</div>
+                        <div class="number">+18%</div>
+                        <div class="label">Demande Coworking</div>
+                        <div class="sublabel">Croissance continue</div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Segments Clients</h3>
+                <div class="grid-2">
+                    <div class="card" style="background: var(--light);">
+                        <h4 style="color: var(--secondary); margin-bottom: 1rem;">🎯 Cibles Principales</h4>
+                        <ul class="feature-list">
+                            <li><strong>Voyageurs d'affaires</strong> - 40% des clients</li>
+                            <li><strong>Touristes loisirs</strong> - 30% des clients</li>
+                            <li><strong>Nomades digitaux</strong> - 20% des clients</li>
+                            <li><strong>Groupes & événements</strong> - 10% des clients</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="background: var(--light);">
+                        <h4 style="color: var(--secondary); margin-bottom: 1rem;">💼 Profils Types</h4>
+                        <ul class="feature-list">
+                            <li>Cadres en déplacement professionnel</li>
+                            <li>Entrepreneurs et consultants</li>
+                            <li>Freelances IT et créatifs</li>
+                            <li>Couples et familles en vacances</li>
+                            <li>Participants à conférences/salons</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Concurrence</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Critère</th>
+                                <th>Hôtels Existants</th>
+                                <th>Espaces Coworking</th>
+                                <th>Blue Crest</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Concept Hybride</td>
+                                <td>❌ Non</td>
+                                <td>❌ Non</td>
+                                <td>✅ Unique</td>
+                            </tr>
+                            <tr>
+                                <td>Standing</td>
+                                <td>⚠️ Variable</td>
+                                <td>⚠️ Basique</td>
+                                <td>✅ Premium 4★</td>
+                            </tr>
+                            <tr>
+                                <td>Restaurant Intégré</td>
+                                <td>⚠️ Partiel</td>
+                                <td>❌ Non</td>
+                                <td>✅ 120 places</td>
+                            </tr>
+                            <tr>
+                                <td>Spa/Bien-être</td>
+                                <td>❌ Rare</td>
+                                <td>❌ Non</td>
+                                <td>✅ Inclus</td>
+                            </tr>
+                            <tr>
+                                <td>Flexibilité Durée</td>
+                                <td>⚠️ Limitée</td>
+                                <td>✅ Oui</td>
+                                <td>✅ Totale</td>
+                            </tr>
+                            <tr>
+                                <td>Tarifs</td>
+                                <td>€€€</td>
+                                <td>€</td>
+                                <td>€€ Compétitifs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="highlight-box success" style="margin-top: 2rem;">
+                    <h4>🏆 Avantages Concurrentiels Blue Crest</h4>
+                    <div class="grid-2">
+                        <div>
+                            <ul class="feature-list">
+                                <li>Premier concept tout-en-un de la zone</li>
+                                <li>Qualité premium à prix intermédiaire</li>
+                                <li>Flexibilité totale (nuit, semaine, mois)</li>
+                                <li>Expérience client complète</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <ul class="feature-list">
+                                <li>Communauté et networking intégrés</li>
+                                <li>Services complémentaires (spa, boutique)</li>
+                                <li>Emplacement stratégique</li>
+                                <li>Management professionnel</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYSE FINANCIÈRE -->
+        <section id="financier" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Analyse Financière Détaillée</h2>
+                    <span class="badge badge-warning">Rentabilité Exceptionnelle</span>
+                </div>
+
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Structure d'Investissement</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Poste</th>
+                                <th>Montant (€)</th>
+                                <th>% Total</th>
+                                <th>Détails</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Terrain & Permis</td>
+                                <td>400,000</td>
+                                <td>14%</td>
+                                <td>Acquisition + Frais + Études</td>
+                            </tr>
+                            <tr>
+                                <td>Gros Œuvre</td>
+                                <td>1,100,000</td>
+                                <td>39%</td>
+                                <td>Structure + Élévation + Toiture</td>
+                            </tr>
+                            <tr>
+                                <td>Second Œuvre</td>
+                                <td>700,000</td>
+                                <td>25%</td>
+                                <td>Cloisonnement + Réseaux + Finitions</td>
+                            </tr>
+                            <tr>
+                                <td>Équipements</td>
+                                <td>250,000</td>
+                                <td>9%</td>
+                                <td>Climatisation + Ascenseur + IT</td>
+                            </tr>
+                            <tr>
+                                <td>Mobilier & Décoration</td>
+                                <td>150,000</td>
+                                <td>5%</td>
+                                <td>Chambres + Restaurant + Coworking</td>
+                            </tr>
+                            <tr>
+                                <td>Cuisine Professionnelle</td>
+                                <td>80,000</td>
+                                <td>3%</td>
+                                <td>Équipement complet</td>
+                            </tr>
+                            <tr>
+                                <td>Réserve & Imprévus</td>
+                                <td>120,000</td>
+                                <td>4%</td>
+                                <td>Sécurité 4-5%</td>
+                            </tr>
+                            <tr class="table-total">
+                                <td><strong>INVESTISSEMENT TOTAL</strong></td>
+                                <td><strong>2,800,000</strong></td>
+                                <td><strong>100%</strong></td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Projection des Revenus Annuels</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Capacité</th>
+                                <th>Prix Moyen</th>
+                                <th>Taux Occup.</th>
+                                <th>Revenus/An (€)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Chambres Standard (25)</strong></td>
+                                <td>25 × 365j</td>
+                                <td>80€/nuit</td>
+                                <td>85%</td>
+                                <td>620,125</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Suites Premium (6)</strong></td>
+                                <td>6 × 365j</td>
+                                <td>130€/nuit</td>
+                                <td>80%</td>
+                                <td>228,360</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Restaurant</strong></td>
+                                <td>120 places</td>
+                                <td>25€/couvert</td>
+                                <td>60% (2 services)</td>
+                                <td>657,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Coworking Journée</strong></td>
+                                <td>30 postes</td>
+                                <td>15€/jour</td>
+                                <td>70%</td>
+                                <td>115,650</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Coworking Mois</strong></td>
+                                <td>20 postes</td>
+                                <td>250€/mois</td>
+                                <td>85%</td>
+                                <td>51,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Spa & Massages</strong></td>
+                                <td>5 soins/jour</td>
+                                <td>60€/soin</td>
+                                <td>-</td>
+                                <td>109,500</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Boutique Souvenir</strong></td>
+                                <td>-</td>
+                                <td>Marge 40%</td>
+                                <td>-</td>
+                                <td>45,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Événements & Séminaires</strong></td>
+                                <td>Variable</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>80,000</td>
+                            </tr>
+                            <tr class="table-total">
+                                <td colspan="4"><strong>REVENUS TOTAUX (Année 2+)</strong></td>
+                                <td><strong>850,000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 1.5rem;">
+                    <h4>💡 Note sur les Revenus</h4>
+                    <p>Les revenus du restaurant incluent clients de l'hôtel ET clientèle extérieure (ouvert au public). Le taux d'occupation de 85% pour les chambres est conservateur (moyenne secteur : 75-80%). Année 1 : montée en charge progressive (60% des revenus).</p>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Charges d'Exploitation Annuelles</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Poste</th>
+                                <th>Montant (€)</th>
+                                <th>% Revenus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Personnel (40-50 personnes)</td>
+                                <td>200,000</td>
+                                <td>24%</td>
+                            </tr>
+                            <tr>
+                                <td>Énergie (Élec. + Eau + Gaz)</td>
+                                <td>50,000</td>
+                                <td>6%</td>
+                            </tr>
+                            <tr>
+                                <td>Achats & Consommables</td>
+                                <td>40,000</td>
+                                <td>5%</td>
+                            </tr>
+                            <tr>
+                                <td>Maintenance & Entretien</td>
+                                <td>25,000</td>
+                                <td>3%</td>
+                            </tr>
+                            <tr>
+                                <td>Marketing & Communication</td>
+                                <td>15,000</td>
+                                <td>2%</td>
+                            </tr>
+                            <tr>
+                                <td>Assurances</td>
+                                <td>10,000</td>
+                                <td>1%</td>
+                            </tr>
+                            <tr class="table-total">
+                                <td><strong>CHARGES TOTALES</strong></td>
+                                <td><strong>340,000</strong></td>
+                                <td><strong>40%</strong></td>
+                            </tr>
+                            <tr class="table-highlight">
+                                <td><strong>BÉNÉFICE NET (EBITDA)</strong></td>
+                                <td><strong>510,000</strong></td>
+                                <td><strong>60%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="chart-container" style="margin-top: 2rem;">
+                    <h4 style="margin-bottom: 1.5rem; color: var(--secondary); text-align: center;">Répartition Revenus vs Charges</h4>
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 85%; background: var(--success);">
+                            <div class="bar-value">850K€</div>
+                            <div class="bar-label">Revenus</div>
+                        </div>
+                        <div class="bar" style="height: 34%; background: var(--danger);">
+                            <div class="bar-value">340K€</div>
+                            <div class="bar-label">Charges</div>
+                        </div>
+                        <div class="bar" style="height: 51%; background: var(--gradient);">
+                            <div class="bar-value">510K€</div>
+                            <div class="bar-label">Bénéfice</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RENTABILITÉ -->
+        <section id="rentabilite" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Rentabilité & ROI</h2>
+                    <span class="badge badge-success">18% Annuel</span>
+                </div>
+
+                <div class="grid-3">
+                    <div class="stat-card" style="border-left: 4px solid var(--success);">
+                        <div class="icon">💰</div>
+                        <div class="number">510K€</div>
+                        <div class="label">Bénéfice Net Annuel</div>
+                        <div class="sublabel">Marge 60% (Année 2+)</div>
+                    </div>
+                    <div class="stat-card" style="border-left: 4px solid var(--accent);">
+                        <div class="icon">📊</div>
+                        <div class="number">18%</div>
+                        <div class="label">Rentabilité Annuelle</div>
+                        <div class="sublabel">Exceptionnelle pour l'immobilier</div>
+                    </div>
+                    <div class="stat-card" style="border-left: 4px solid var(--primary);">
+                        <div class="icon">⏱️</div>
+                        <div class="number">5.5 ans</div>
+                        <div class="label">Retour sur Investissement</div>
+                        <div class="sublabel">Remboursement complet</div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Projection sur 10 Ans</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Année</th>
+                                <th>Revenus (€)</th>
+                                <th>Charges (€)</th>
+                                <th>Bénéfice Net (€)</th>
+                                <th>Cumulé (€)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Année 1</td>
+                                <td>510,000</td>
+                                <td>204,000</td>
+                                <td>306,000</td>
+                                <td>306,000</td>
+                            </tr>
+                            <tr>
+                                <td>Année 2</td>
+                                <td>850,000</td>
+                                <td>340,000</td>
+                                <td>510,000</td>
+                                <td>816,000</td>
+                            </tr>
+                            <tr>
+                                <td>Année 3</td>
+                                <td>867,500</td>
+                                <td>347,000</td>
+                                <td>520,500</td>
+                                <td>1,336,500</td>
+                            </tr>
+                            <tr>
+                                <td>Année 4</td>
+                                <td>885,250</td>
+                                <td>354,100</td>
+                                <td>531,150</td>
+                                <td>1,867,650</td>
+                            </tr>
+                            <tr>
+                                <td>Année 5</td>
+                                <td>903,255</td>
+                                <td>361,302</td>
+                                <td>541,953</td>
+                                <td>2,409,603</td>
+                            </tr>
+                            <tr class="table-highlight">
+                                <td>Année 6</td>
+                                <td>921,520</td>
+                                <td>368,608</td>
+                                <td>552,912</td>
+                                <td>2,962,515</td>
+                            </tr>
+                            <tr>
+                                <td>Année 7</td>
+                                <td>940,051</td>
+                                <td>376,020</td>
+                                <td>564,031</td>
+                                <td>3,526,546</td>
+                            </tr>
+                            <tr>
+                                <td>Année 8</td>
+                                <td>958,852</td>
+                                <td>383,541</td>
+                                <td>575,311</td>
+                                <td>4,101,857</td>
+                            </tr>
+                            <tr>
+                                <td>Année 9</td>
+                                <td>977,929</td>
+                                <td>391,172</td>
+                                <td>586,757</td>
+                                <td>4,688,614</td>
+                            </tr>
+                            <tr>
+                                <td>Année 10</td>
+                                <td>997,288</td>
+                                <td>398,915</td>
+                                <td>598,373</td>
+                                <td>5,286,987</td>
+                            </tr>
+                            <tr class="table-total">
+                                <td colspan="4"><strong>BÉNÉFICE CUMULÉ 10 ANS</strong></td>
+                                <td><strong>5,287,000 €</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="highlight-box success" style="margin-top: 2rem;">
+                    <h4>📈 Hypothèses de Croissance</h4>
+                    <p>Projection conservatrice avec croissance annuelle de 2% (inflation + amélioration graduelle). Année 1 = montée en charge (60% capacité). Année 2+ = croisière à 85% d'occupation. Pas de valorisation patrimoniale incluse (estimation +40% sur 10 ans).</p>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Financement Possible</h3>
+                <div class="grid-2">
+                    <div class="card" style="background: var(--light);">
+                        <h4 style="color: var(--secondary); margin-bottom: 1rem;">🏦 Option 1 : Financement Bancaire</h4>
+                        <table style="width: 100%; margin-top: 1rem;">
+                            <tr><td>Apport personnel</td><td><strong>30%</strong> (840K€)</td></tr>
+                            <tr><td>Prêt bancaire</td><td><strong>70%</strong> (1,960K€)</td></tr>
+                            <tr><td>Durée</td><td><strong>15 ans</strong></td></tr>
+                            <tr><td>Taux estimé</td><td><strong>4.5%</strong></td></tr>
+                            <tr><td>Mensualité</td><td><strong>~15,000€</strong></td></tr>
+                        </table>
+                        <p style="margin-top: 1rem; font-size: 0.95rem; color: #666;">Avec ce montage, le flux de trésorerie reste positif dès l'année 2 (510K€ - 180K€ prêt = 330K€/an).</p>
+                    </div>
+                    <div class="card" style="background: var(--light);">
+                        <h4 style="color: var(--secondary); margin-bottom: 1rem;">💼 Option 2 : Investisseurs Multiples</h4>
+                        <table style="width: 100%; margin-top: 1rem;">
+                            <tr><td>Parts disponibles</td><td><strong>10 parts</strong></td></tr>
+                            <tr><td>Prix par part</td><td><strong>280K€</strong></td></tr>
+                            <tr><td>Dividende annuel</td><td><strong>51K€/part</strong></td></tr>
+                            <tr><td>ROI par part</td><td><strong>18%/an</strong></td></tr>
+                        </table>
+                        <p style="margin-top: 1rem; font-size: 0.95rem; color: #666;">Structure société (SAS ou SARL) avec répartition proportionnelle des bénéfices. Sortie possible après 7-10 ans avec plus-value patrimoniale.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 2rem;">
+                    <h4>🎯 Points Clés Rentabilité</h4>
+                    <div class="grid-2">
+                        <div>
+                            <ul class="feature-list">
+                                <li>ROI de 5.5 ans sans financement</li>
+                                <li>Flux de trésorerie positif dès année 2</li>
+                                <li>Marge nette exceptionnelle (60%)</li>
+                                <li>Diversification = risque minimisé</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <ul class="feature-list">
+                                <li>Valorisation patrimoniale (+40% sur 10 ans)</li>
+                                <li>Bénéfice cumulé 10 ans : 5.3M€</li>
+                                <li>Financement bancaire facilité (actif tangible)</li>
+                                <li>Possibilité exit stratégique à partir année 7</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLANNING -->
+        <section id="planning" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Planning de Réalisation</h2>
+                    <span class="badge badge-info">18 Mois</span>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">MOIS 1-3</div>
+                            <h3>Phase 1 : Préparation</h3>
+                            <ul class="feature-list">
+                                <li>Finalisation études architecte et BE</li>
+                                <li>Dépôt et obtention permis de construire</li>
+                                <li>Appels d'offres et sélection entreprises</li>
+                                <li>Bouclage financement et crédit</li>
+                                <li>Préparation du chantier</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">MOIS 4-10</div>
+                            <h3>Phase 2 : Gros Œuvre</h3>
+                            <ul class="feature-list">
+                                <li>Terrassement et fondations (2 mois)</li>
+                                <li>Élévation structure béton/maçonnerie (3 mois)</li>
+                                <li>Planchers et dalles (1 mois)</li>
+                                <li>Toiture et charpente (1 mois)</li>
+                                <li>Étanchéité et bardage</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">MOIS 11-15</div>
+                            <h3>Phase 3 : Second Œuvre</h3>
+                            <ul class="feature-list">
+                                <li>Cloisonnement et isolation (2 mois)</li>
+                                <li>Électricité et courants faibles (2 mois)</li>
+                                <li>Plomberie et sanitaires (2 mois)</li>
+                                <li>Climatisation et ventilation (1 mois)</li>
+                                <li>Menuiseries intérieures et extérieures</li>
+                                <li>Revêtements sols et murs</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">MOIS 16-17</div>
+                            <h3>Phase 4 : Finitions & Équipements</h3>
+                            <ul class="feature-list">
+                                <li>Peinture et décoration</li>
+                                <li>Installation mobilier (chambres, restaurant, coworking)</li>
+                                <li>Équipement cuisine professionnelle</li>
+                                <li>Systèmes informatiques et réseaux</li>
+                                <li>Sécurité et vidéosurveillance</li>
+                                <li>Aménagements extérieurs</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">MOIS 18</div>
+                            <h3>Phase 5 : Lancement</h3>
+                            <ul class="feature-list">
+                                <li>Réception des travaux</li>
+                                <li>Recrutement et formation du personnel</li>
+                                <li>Tests et mise en service</li>
+                                <li>Campagne marketing et communication</li>
+                                <li>Inauguration officielle</li>
+                                <li>Ouverture commerciale</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">Diagramme de Gantt Simplifié</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phase</th>
+                                <th>M1</th>
+                                <th>M2</th>
+                                <th>M3</th>
+                                <th>M4</th>
+                                <th>M5</th>
+                                <th>M6</th>
+                                <th>M7</th>
+                                <th>M8</th>
+                                <th>M9</th>
+                                <th>M10</th>
+                                <th>M11</th>
+                                <th>M12</th>
+                                <th>M13</th>
+                                <th>M14</th>
+                                <th>M15</th>
+                                <th>M16</th>
+                                <th>M17</th>
+                                <th>M18</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Préparation</strong></td>
+                                <td style="background: var(--accent);"></td>
+                                <td style="background: var(--accent);"></td>
+                                <td style="background: var(--accent);"></td>
+                                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gros Œuvre</strong></td>
+                                <td></td><td></td><td></td>
+                                <td style="background: var(--primary);"></td>
+                                <td style="background: var(--primary);"></td>
+                                <td style="background: var(--primary);"></td>
+                                <td style="background: var(--primary);"></td>
+                                <td style="background: var(--primary);"></td>
+                                <td style="background: var(--primary);"></td>
+                                <td style="background: var(--primary);"></td>
+                                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Second Œuvre</strong></td>
+                                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                <td style="background: var(--secondary);"></td>
+                                <td style="background: var(--secondary);"></td>
+                                <td style="background: var(--secondary);"></td>
+                                <td style="background: var(--secondary);"></td>
+                                <td style="background: var(--secondary);"></td>
+                                <td></td><td></td><td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Finitions</strong></td>
+                                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                <td style="background: var(--success);"></td>
+                                <td style="background: var(--success);"></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lancement</strong></td>
+                                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                <td style="background: var(--warning);"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="highlight-box info" style="margin-top: 2rem;">
+                    <h4>⏱️ Points Clés Planning</h4>
+                    <div class="grid-2">
+                        <div>
+                            <ul class="feature-list">
+                                <li>Durée totale : 18 mois</li>
+                                <li>Gros œuvre : 7 mois (40% durée)</li>
+                                <li>Second œuvre : 5 mois (28% durée)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <ul class="feature-list">
+                                <li>Marges de sécurité intégrées</li>
+                                <li>Coordination des corps d'état optimisée</li>
+                                <li>Ouverture commerciale : Mois 19</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÉQUIPE PROJET -->
+        <section id="equipe" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Équipe Projet</h2>
+                    <span class="badge badge-info">Experts Confirmés</span>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card" style="border-left: 4px solid var(--primary);">
+                        <h4 style="color: var(--secondary); margin-bottom: 1rem;">🏗️ Maîtrise d'Œuvre</h4>
+                        <p><strong>Architecte Principal</strong></p>
+                        <p>MOUHAMED Ibn Aly GUINDO</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Spécialiste Revit, conception et réalisation de projets multifonctionnels. Expérience confirmée en architecture commerciale et hôtelière.</p>
+                        <br>
+                        <p><strong>Bureau d'Études Structure</strong></p>
+                        <p style="font-size: 0.9rem; color: #666;">Calculs béton armé, stabilité, dimensionnement</p>
+                        <br>
+                        <p><strong>Bureau d'Études Fluides</strong></p>
+                        <p style="font-size: 0.9rem; color: #666;">CVC, plomberie, électricité, optimisation énergétique</p>
+                    </div>
+
+                    <div class="card" style="border-left: 4px solid var(--secondary);">
+                        <h4 style="color: var(--secondary); margin-bottom: 1rem;">👷 Réalisation</h4>
+                        <p><strong>Entreprise Générale</strong></p>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Gros œuvre et coordination (à sélectionner par appel d'offres)</p>
+                        
+                        <p><strong>Corps d'État Spécialisés</strong></p>
+                        <ul class="feature-list">
+                            <li>Électricité TCE</li>
+                            <li>Plomberie & Sanitaire</li>
+                            <li>Climatisation & Ventilation</li>
+                            <li>Menuiseries Alu/PVC</li>
+                            <li>Revêtements & Finitions</li>
+                            <li>Ascensoriste</li>
+                        </ul>
+                    </div>
+
+                    <div class="card" style="border-left: 4px solid var(--accent);">
+                        <h4 style="color: var(--secondary); margin-bottom: 1rem;">💼 Management Opérationnel</h4>
+                        <p><strong>Directeur Général</strong></p>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Management global, stratégie, relations investisseurs (à recruter)</p>
+                        
+                        <p><strong>Directeur d'Exploitation</strong></p>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Gestion quotidienne hôtel + restaurant + coworking</p>
+                        
+                        <p><strong>Chef de Réception</strong></p>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Coordination accueil et service clients</p>
+                        
+                        <p><strong>Chef Cuisinier</strong></p>
+                        <p style="font-size: 0.9rem; color: #666;">Direction cuisine et brigade restaurant</p>
+                    </div>
+
+                    <div class="card" style="border-left: 4px solid var(--success);">
+                        <h4 style="color: var(--secondary); margin-bottom: 1rem;">👥 Personnel Opérationnel</h4>
+                        <table style="width: 100%; margin-top: 1rem;">
+                            <tr><td>Réception / Accueil</td><td><strong>6-8</strong></td></tr>
+                            <tr><td>Cuisine & Service</td><td><strong>15-20</strong></td></tr>
+                            <tr><td>Entretien & Lingerie</td><td><strong>8-10</strong></td></tr>
+                            <tr><td>Spa & Massage</td><td><strong>3-4</strong></td></tr>
+                            <tr><td>Maintenance</td><td><strong>2-3</strong></td></tr>
+                            <tr><td>Sécurité</td><td><strong>4-6</strong></td></tr>
+                            <tr><td>Administration</td><td><strong>3-4</strong></td></tr>
+                            <tr class="table-total">
+                                <td><strong>TOTAL</strong></td>
+                                <td><strong>40-50</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="highlight-box success" style="margin-top: 2rem;">
+                    <h4>✅ Recrutement & Formation</h4>
+                    <p>Phase de recrutement : 3 mois avant ouverture. Formation intensive : 1 mois (standards de service, procédures, outils). Accent sur culture d'entreprise et excellence client. Partenariat avec écoles hôtelières locales pour stagiaires et jeunes diplômés.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RISQUES & MITIGATION -->
+        <section id="risques" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Risques & Stratégies de Mitigation</h2>
+                    <span class="badge badge-warning">Anticipation</span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Risque</th>
+                                <th>Niveau</th>
+                                <th>Impact</th>
+                                <th>Mitigation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Dépassement Budget Construction</strong></td>
+                                <td><span class="badge badge-warning">Moyen</span></td>
+                                <td>Financier</td>
+                                <td>
+                                    • Réserve imprévus 4-5% (120K€)<br>
+                                    • Appels d'offres compétitifs<br>
+                                    • Contrats à prix forfaitaire<br>
+                                    • Suivi rigoureux chantier
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Retard de Chantier</strong></td>
+                                <td><span class="badge badge-warning">Moyen</span></td>
+                                <td>Planning</td>
+                                <td>
+                                    • Marges sécurité dans planning<br>
+                                    • Pénalités retard dans contrats<br>
+                                    • Coordination stricte<br>
+                                    • Suivi hebdomadaire
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Taux Occupation Inférieur</strong></td>
+                                <td><span class="badge" style="background: var(--success); color: white;">Faible</span></td>
+                                <td>Revenus</td>
+                                <td>
+                                    • Projection conservatrice (85%)<br>
+                                    • Marketing digital agressif<br>
+                                    • Partenariats agences/booking<br>
+                                    • Offres de lancement attractives
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Concurrence Accrue</strong></td>
+                                <td><span class="badge" style="background: var(--success); color: white;">Faible</span></td>
+                                <td>Part Marché</td>
+                                <td>
+                                    • Concept unique (avance 3-5 ans)<br>
+                                    • Qualité service différenciante<br>
+                                    • Fidélisation clients<br>
+                                    • Innovation continue
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Augmentation Coûts Énergie</strong></td>
+                                <td><span class="badge badge-warning">Moyen</span></td>
+                                <td>Charges</td>
+                                <td>
+                                    • Équipements économes (LED, A++)<br>
+                                    • Panneaux solaires (option)<br>
+                                    • Isolation renforcée<br>
+                                    • Gestion intelligente (BMS)
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Difficultés Recrutement</strong></td>
+                                <td><span class="badge badge-warning">Moyen</span></td>
+                                <td>Opérationnel</td>
+                                <td>
+                                    • Salaires attractifs<br>
+                                    • Formation continue<br>
+                                    • Partenariats écoles<br>
+                                    • Logements personnel (option)
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Changement Réglementaire</strong></td>
+                                <td><span class="badge" style="background: var(--success); color: white;">Faible</span></td>
+                                <td>Conformité</td>
+                                <td>
+                                    • Veille juridique active<br>
+                                    • Normes strictement respectées<br>
+                                    • Flexibilité conception<br>
+                                    • Conseil juridique permanent
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="highlight-box info" style="margin-top: 2rem;">
+                    <h4>🛡️ Stratégie Globale de Gestion des Risques</h4>
+                    <p>Approche proactive avec identification précoce, quantification, et plans de contingence. Suivi mensuel des KPIs. Assurances complètes (construction, exploitation, RC). Réserve financière de sécurité maintenue en permanence.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLANS -->
+        <section id="plans" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Plans & Documents Techniques</h2>
+                    <span class="badge badge-info">24 Documents</span>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('plans-generaux')">Plans Généraux</button>
+                    <button class="tab" onclick="showTab('plans-details')">Détails Techniques</button>
+                    <button class="tab" onclick="showTab('plans-3d')">Visualisations 3D</button>
+                </div>
+
+                <div id="plans-generaux" class="tab-content active">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Plans d'Ensemble</h3>
+                    <div class="gallery">
+                        <div class="gallery-item" onclick="openModal('plans/image1.png')">
+                            <img src="plans/image1.png" alt="Plan général">
+                            <div class="gallery-caption">Plan Général du Projet</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image2.png')">
+                            <img src="plans/image2.png" alt="Plan RDC">
+                            <div class="gallery-caption">Rez-de-Chaussée</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image3.png')">
+                            <img src="plans/image3.png" alt="Plan étage">
+                            <div class="gallery-caption">Plan Étage Type</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image6.png')">
+                            <img src="plans/image6.png" alt="Façade">
+                            <div class="gallery-caption">Façade Principale</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image7.png')">
+                            <img src="plans/image7.png" alt="Coupe">
+                            <div class="gallery-caption">Coupe Transversale</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image9.png')">
+                            <img src="plans/image9.png" alt="Plan masse">
+                            <div class="gallery-caption">Plan de Masse</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="plans-details" class="tab-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Détails & Techniques</h3>
+                    <div class="gallery">
+                        <div class="gallery-item" onclick="openModal('plans/image4.jpeg')">
+                            <img src="plans/image4.jpeg" alt="Détail 1">
+                            <div class="gallery-caption">Détails Constructifs</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image5.png')">
+                            <img src="plans/image5.png" alt="Détail 2">
+                            <div class="gallery-caption">Plans Techniques</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image8.jpeg')">
+                            <img src="plans/image8.jpeg" alt="Détail 3">
+                            <div class="gallery-caption">Détails d'Aménagement</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image10.jpeg')">
+                            <img src="plans/image10.jpeg" alt="Détail 4">
+                            <div class="gallery-caption">Plans Électriques</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image11.jpeg')">
+                            <img src="plans/image11.jpeg" alt="Détail 5">
+                            <div class="gallery-caption">Réseaux Fluides</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image12.jpeg')">
+                            <img src="plans/image12.jpeg" alt="Détail 6">
+                            <div class="gallery-caption">Plans de Climatisation</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image13.jpeg')">
+                            <img src="plans/image13.jpeg" alt="Détail 7">
+                            <div class="gallery-caption">Détails Menuiseries</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image14.png')">
+                            <img src="plans/image14.png" alt="Détail 8">
+                            <div class="gallery-caption">Plans de Finitions</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image15.jpeg')">
+                            <img src="plans/image15.jpeg" alt="Détail 9">
+                            <div class="gallery-caption">Détails Sanitaires</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="plans-3d" class="tab-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Visualisations 3D & Perspectives</h3>
+                    <div class="gallery">
+                        <div class="gallery-item" onclick="openModal('plans/image16.png')">
+                            <img src="plans/image16.png" alt="Vue 3D 1">
+                            <div class="gallery-caption">Vue Extérieure 1</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image17.png')">
+                            <img src="plans/image17.png" alt="Vue 3D 2">
+                            <div class="gallery-caption">Vue Extérieure 2</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image18.jpg')">
+                            <img src="plans/image18.jpg" alt="Vue 3D 3">
+                            <div class="gallery-caption">Perspective d'Ensemble</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image19.png')">
+                            <img src="plans/image19.png" alt="Vue intérieure 1">
+                            <div class="gallery-caption">Hall d'Accueil</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image20.jpeg')">
+                            <img src="plans/image20.jpeg" alt="Vue intérieure 2">
+                            <div class="gallery-caption">Restaurant</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image21.jpeg')">
+                            <img src="plans/image21.jpeg" alt="Vue intérieure 3">
+                            <div class="gallery-caption">Chambre Type</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image22.png')">
+                            <img src="plans/image22.png" alt="Vue intérieure 4">
+                            <div class="gallery-caption">Espace Coworking</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image23.png')">
+                            <img src="plans/image23.png" alt="Vue intérieure 5">
+                            <div class="gallery-caption">Spa & Massage</div>
+                        </div>
+                        <div class="gallery-item" onclick="openModal('plans/image24.png')">
+                            <img src="plans/image24.png" alt="Vue nocturne">
+                            <div class="gallery-caption">Vue Nocturne</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="document-bleu-crest.pdf" class="btn btn-primary" download>📥 Télécharger Dossier PDF Complet</a>
+                    <a href="decompte-bleu-crest.xlsx" class="btn btn-accent" download>📊 Télécharger Décomptes Excel</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="content-section">
+            <div class="hero-section" style="padding: 4rem 2rem;">
+                <h2 style="font-size: 3rem; margin-bottom: 1.5rem;">Investissez dans Blue Crest</h2>
+                <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 3rem;">Un projet immobilier d'exception avec une rentabilité de 18% annuel et un retour sur investissement en 5.5 ans</p>
+                
+                <div class="grid-2" style="max-width: 900px; margin: 0 auto 3rem;">
+                    <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 2rem; border-radius: 12px;">
+                        <h3 style="margin-bottom: 1rem;">📞 Contacts</h3>
+                        <p><strong>Architecte Principal</strong></p>
+                        <p>MOUHAMED Ibn Aly GUINDO</p>
+                        <p style="margin-top: 1rem;">📧 contact@bluecrest.com</p>
+                        <p>📱 +XXX XXX XXX XXX</p>
+                        <p>📲 Telegram: @MIAG9</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 2rem; border-radius: 12px;">
+                        <h3 style="margin-bottom: 1rem;">💼 Opportunités</h3>
+                        <ul style="list-style: none; padding: 0; text-align: left;">
+                            <li style="margin: 0.8rem 0;">✓ Investissement global (2.8M€)</li>
+                            <li style="margin: 0.8rem 0;">✓ Parts d'investissement (280K€/part)</li>
+                            <li style="margin: 0.8rem 0;">✓ Financement bancaire (montage)</li>
+                            <li style="margin: 0.8rem 0;">✓ Partenariats stratégiques</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="mailto:contact@bluecrest.com?subject=Demande Réunion Blue Crest" class="btn btn-accent" style="padding: 1rem 3rem; font-size: 1.1rem;">📅 Demander une Réunion</a>
+                    <a href="document-bleu-crest.pdf" class="btn btn-secondary" style="padding: 1rem 3rem; font-size: 1.1rem; background: transparent; border: 2px solid white; color: white;" download>📥 Télécharger le Dossier</a>
+                </div>
+
+                <div style="margin-top: 4rem; padding: 2rem; background: rgba(255,255,255,0.1); border-radius: 12px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    <h3 style="margin-bottom: 1rem;">🔒 Confidentialité</h3>
+                    <p style="font-size: 0.95rem;">Ce dossier est confidentiel et destiné uniquement aux investisseurs potentiels. Toute reproduction ou diffusion non autorisée est interdite.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal pour agrandir images -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Plan agrandi">
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Close sidebar on mobile
+            if (window.innerWidth <= 1024) {
+                document.getElementById('sidebar').classList.remove('active');
+            }
+        }
+
+        // Tabs
+        function showTab(tabId) {
+            // Get parent tabs container
+            const tabsContainer = event.currentTarget.closest('.card');
+            
+            // Hide all tab contents in this container
+            tabsContainer.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            tabsContainer.querySelector('#' + tabId).classList.add('active');
+            
+            // Update tab buttons
+            tabsContainer.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        // Sidebar toggle for mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // Modal for images
+        function openModal(imageSrc) {
+            document.getElementById('modalImage').src = imageSrc;
+            document.getElementById('imageModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+        }
+
+        // Prevent modal from closing when clicking on image
+        document.querySelector('.modal-content').addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // Animate progress bars on scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.dataset.width;
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.progress-fill').forEach(bar => {
+            const width = bar.style.width;
+            bar.dataset.width = width;
+            bar.style.width = '0%';
+            observer.observe(bar);
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Print preparation
+        window.addEventListener('beforeprint', function() {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'block';
+            });
+        });
+
+        window.addEventListener('afterprint', function() {
+            document.querySelectorAll('.content-section').forEach(section => {
+                if (!section.classList.contains('active')) {
+                    section.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth animations on load
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '1';
+        });
+
+        // Auto-save scroll position
+        window.addEventListener('scroll', function() {
+            sessionStorage.setItem('scrollPosition', window.scrollY);
+        });
+
+        // Restore scroll position
+        window.addEventListener('load', function() {
+            const scrollPosition = sessionStorage.getItem('scrollPosition');
+            if (scrollPosition) {
+                window.scrollTo(0, parseInt(scrollPosition));
+            }
+        });
+    </script>
+</body>
+</html>

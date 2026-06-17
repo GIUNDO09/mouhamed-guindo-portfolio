@@ -1,0 +1,32 @@
+# Vidéos originales lourdes (versions -web.mp4 utilisées à la place)
+videos/clip-1-walkthrough.mp4
+videos/4498299329922306416.mp4
+videos/6980154298771548139.mp4
+videos/shuttle-preview.mp4
+videos/shuttle-preview-web.mp4
+videos/projet-video-1.mp4
+
+# Source HEVC (version mp4 utilisée)
+STRUCTURE/0EC33009-742E-439E-8F3E-F4AB7C46A054.mov
+
+# Document protégé (norme officielle) — ne pas publier
+STRUCTURE/en.1992.1.1.2004.pdf
+
+# Environnements Python & dépôts imbriqués
+**/venv
+**/.venv
+**/.git
+**/__pycache__
+
+# Archives
+**/*.zip
+**/*.tar.gz
+
+# Dossiers de travail non liés / dupliqués (allègement)
+projets/bleu-crest/package-presentation
+projets/bleu-crest/blue-crest-github
+projets/short-youtube-poutre
+projets/nouveau_projet_20260313
+projets/facade-moderne
+projets/devis-r2-client/devis
+projets/annexe-hotel

@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mouhamed Guindo — Expert Structure &amp; BIM</title>
+<meta name="description" content="Portfolio de Mouhamed Guindo, professionnel en Génie Civil &amp; Structural. Expert BIM, modélisation 3D, rendu photoréaliste et IA appliquée au BTP. Maroc &amp; Sénégal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#13294b;
+    --navy-2:#1c3a63;
+    --gold:#c39a47;
+    --gold-2:#dcb55f;
+    --ink:#1f2733;
+    --muted:#5e6b7d;
+    --line:#e6e9ef;
+    --bg:#ffffff;
+    --bg-soft:#f6f8fb;
+    --shadow:0 10px 30px rgba(19,41,75,.08);
+    --shadow-lg:0 24px 60px rgba(19,41,75,.16);
+    --wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='190'%3E%3Cg transform='rotate(-30 150 95)' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='rgba(255,255,255,0.34)' stroke='rgba(0,0,0,0.16)' stroke-width='0.5'%3E%3Ctext x='150' y='92' font-size='17'%3EGUINDO MOUHAMED%3C/text%3E%3Ctext x='150' y='115' font-size='11' letter-spacing='4'%3ECONFIDENTIEL%3C/text%3E%3C/g%3E%3C/svg%3E");
+  }
+  /* Filigrane anti-vol */
+  .gallery figure::after,.card-img::after,.lb-stage::after,.dip-img::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+    background-image:var(--wm);background-repeat:repeat;background-position:center}
+  .gallery figcaption{z-index:3}
+  .card-cat{z-index:3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.65;font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;color:var(--navy);line-height:1.2;font-weight:600}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:none;margin:0;padding:0 clamp(20px,5vw,80px)}
+  .eyebrow{font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .section{padding:96px 0}
+  .section--soft{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .section-head{max-width:720px;margin-bottom:54px}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:14px}
+  .section-head p{color:var(--muted);font-size:1.06rem}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.18rem;color:var(--navy);
+    display:flex;align-items:center;gap:11px}
+  .brand .mark{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;
+    display:grid;place-items:center;font-size:.85rem;letter-spacing:.5px;font-weight:700;box-shadow:var(--shadow)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:.92rem;color:var(--muted);font-weight:500;font-family:'Inter',sans-serif;transition:color .2s}
+  .nav-links a:hover{color:var(--navy)}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:'Inter',sans-serif;font-weight:600;
+    font-size:.92rem;padding:11px 22px;border-radius:8px;transition:.22s;cursor:pointer;border:1px solid transparent}
+  .btn-gold{background:var(--gold);color:#fff;box-shadow:0 8px 20px rgba(195,154,71,.3)}
+  .btn-gold:hover{background:#b1873a;transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .btn-wa{background:#25d366;color:#fff;box-shadow:0 8px 20px rgba(37,211,102,.3)}
+  .btn-wa:hover{background:#1ebe5a;transform:translateY(-2px)}
+  .btn-outline{border:1px solid var(--line);color:var(--navy);background:#fff}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+  .nav-toggle{display:none;background:none;border:0;font-size:1.5rem;color:var(--navy);cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;background:linear-gradient(135deg,#0e1f3a 0%,var(--navy) 55%,#1c3a63 100%);
+    color:#fff;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;opacity:.10;
+    background:radial-gradient(circle at 80% 20%,var(--gold) 0,transparent 38%),
+               radial-gradient(circle at 12% 85%,#3f6fae 0,transparent 40%)}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;
+    align-items:center;padding:96px 0 100px}
+  .hero .eyebrow{color:var(--gold-2)}
+  .hero h1{color:#fff;font-size:clamp(2.4rem,5.2vw,3.9rem);letter-spacing:-.5px;margin-bottom:18px}
+  .hero h1 .accent{color:var(--gold-2)}
+  .hero .role{font-size:1.22rem;font-weight:500;color:#dce4f0;margin-bottom:18px;font-family:'Inter',sans-serif}
+  .hero p.lead{color:#aebbd0;font-size:1.05rem;max-width:540px;margin-bottom:32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+  .hero-stats{display:flex;gap:38px;flex-wrap:wrap}
+  .stat .num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold-2);font-weight:700}
+  .stat .lab{font-size:.82rem;color:#9fb0c9;letter-spacing:.04em}
+  .hero-card{position:relative}
+  .hero-photo{border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.12);
+    aspect-ratio:4/5}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+  .hero-badge{position:absolute;bottom:-22px;left:-22px;background:#fff;color:var(--navy);
+    border-radius:13px;padding:16px 20px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:13px}
+  .hero-badge .b-ic{width:40px;height:40px;border-radius:9px;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700}
+  .hero-badge b{font-family:'Playfair Display',serif;font-size:1.05rem;display:block}
+  .hero-badge span{font-size:.78rem;color:var(--muted)}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:60px;align-items:start}
+  .about-grid p{color:var(--muted);font-size:1.06rem;margin-bottom:18px}
+  .about-grid p strong{color:var(--ink)}
+  .quick{background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:var(--shadow)}
+  .quick h4{font-size:1.05rem;margin-bottom:18px}
+  .quick li{list-style:none;display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);
+    font-size:.95rem;color:var(--ink)}
+  .quick li:last-child{border-bottom:0}
+  .quick li .k{color:var(--muted);min-width:96px;font-size:.86rem;font-weight:500}
+  .quick li .v{font-weight:500}
+
+  /* SKILLS */
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .skill-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:var(--shadow);
+    transition:.25s}
+  .skill-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#dfe5ef}
+  .skill-card .ic{width:46px;height:46px;border-radius:11px;background:var(--navy);color:var(--gold-2);
+    display:grid;place-items:center;font-size:1.25rem;margin-bottom:16px}
+  .skill-card h3{font-size:1.18rem;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:'Inter',sans-serif;font-size:.8rem;font-weight:500;padding:6px 13px;border-radius:20px;
+    background:var(--bg-soft);color:var(--navy);border:1px solid var(--line)}
+  .tag.lvl{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);
+    transition:.28s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .card-img{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--bg-soft)}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .card:hover .card-img img{transform:scale(1.06)}
+  .card-cat{position:absolute;top:14px;left:14px;background:rgba(19,41,75,.92);color:#fff;font-family:'Inter',sans-serif;
+    font-size:.72rem;font-weight:600;letter-spacing:.06em;padding:6px 12px;border-radius:20px;text-transform:uppercase}
+  .card-body{padding:24px;flex:1;display:flex;flex-direction:column}
+  .card-body h3{font-size:1.24rem;margin-bottom:9px}
+  .card-body p{color:var(--muted);font-size:.95rem;margin-bottom:16px;flex:1}
+  .card-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+  .card-meta .tag{font-size:.74rem;padding:4px 10px}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);
+    padding-top:15px;margin-top:auto}
+  .card-foot .link{color:var(--gold);font-weight:600;font-family:'Inter',sans-serif;font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+  .card-foot .scope{font-size:.8rem;color:var(--muted)}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+  .gallery figure{position:relative;overflow:hidden;border-radius:12px;cursor:pointer;background:var(--bg-soft);
+    box-shadow:var(--shadow)}
+  .gallery figure.tall{grid-row:span 2}
+  .gallery figure.wide{grid-column:span 2}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .gallery figure:hover img{transform:scale(1.08)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 13px;color:#fff;
+    font-family:'Inter',sans-serif;font-size:.85rem;font-weight:500;opacity:0;transition:.3s;
+    background:linear-gradient(transparent,rgba(10,20,40,.82))}
+  .gallery figure:hover figcaption{opacity:1}
+  .gal-tabs{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap}
+  .gal-tab{font-family:'Inter',sans-serif;font-size:.9rem;font-weight:500;padding:9px 18px;border-radius:24px;
+    border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;transition:.2s}
+  .gal-tab.active,.gal-tab:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  /* VIDEOS */
+  .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .video-card{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#000}
+  .video-card video{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;background:#000}
+  .video-card .vc-cap{background:#fff;padding:14px 18px}
+  .video-card .vc-cap b{font-family:'Playfair Display',serif;color:var(--navy);font-size:1rem}
+  .video-card .vc-cap span{display:block;font-size:.82rem;color:var(--muted)}
+
+  /* TIMELINE */
+  .timeline{position:relative;max-width:860px;margin:0 auto;padding-left:8px}
+  .timeline::before{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding:0 0 36px 50px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:6px;top:5px;width:16px;height:16px;border-radius:50%;
+    background:#fff;border:3px solid var(--gold);box-shadow:0 0 0 4px var(--bg-soft)}
+  .tl-item .tl-date{font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.05em;
+    color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+  .tl-item h3{font-size:1.22rem;margin-bottom:3px}
+  .tl-item .tl-org{font-size:.92rem;color:var(--navy-2);font-weight:600;margin-bottom:10px}
+  .tl-item ul{padding-left:18px;color:var(--muted);font-size:.95rem}
+  .tl-item li{margin-bottom:4px}
+
+  /* CERTS */
+  .cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .dip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .dip{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;box-shadow:var(--shadow);transition:.25s}
+  .dip:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--gold)}
+  .dip-img{position:relative;overflow:hidden;background:var(--bg-soft);border-bottom:1px solid var(--line)}
+  .dip-img img{width:100%;display:block;transition:transform .4s}
+  .dip:hover .dip-img img{transform:scale(1.04)}
+  .dip-cap{padding:16px 18px}
+  .dip-cap b{font-family:'Playfair Display',serif;color:var(--navy);font-size:1.02rem;display:block;margin-bottom:3px}
+  .dip-cap span{font-size:.84rem;color:var(--muted)}
+  .dip-cap .open{display:inline-flex;align-items:center;gap:5px;margin-top:9px;color:var(--gold);
+    font-family:'Inter',sans-serif;font-weight:600;font-size:.82rem}
+  .cert{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:var(--shadow);
+    transition:.22s;text-align:center}
+  .cert:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:var(--shadow-lg)}
+  .cert .ic{font-size:1.7rem;margin-bottom:10px}
+  .cert b{font-family:'Playfair Display',serif;color:var(--navy);font-size:1rem;display:block;margin-bottom:4px}
+  .cert span{font-size:.83rem;color:var(--muted)}
+  .edu-list{max-width:760px;margin:46px auto 0;display:grid;gap:14px}
+  .edu{display:flex;gap:18px;align-items:center;background:var(--bg-soft);border:1px solid var(--line);
+    border-radius:12px;padding:18px 22px}
+  .edu .yr{font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);min-width:96px;font-size:.95rem}
+  .edu .det b{display:block;color:var(--navy);font-size:1rem;font-family:'Inter',sans-serif;font-weight:600}
+  .edu .det span{font-size:.88rem;color:var(--muted)}
+
+  /* CONTACT */
+  .contact{background:linear-gradient(135deg,#0e1f3a,var(--navy));color:#fff;position:relative;overflow:hidden}
+  .contact::after{content:"";position:absolute;inset:0;opacity:.1;
+    background:radial-gradient(circle at 85% 30%,var(--gold) 0,transparent 40%)}
+  .contact-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .contact h2{color:#fff;font-size:clamp(2rem,4vw,2.9rem);margin-bottom:16px}
+  .contact p{color:#aebbd0;font-size:1.08rem;margin-bottom:30px;max-width:460px}
+  .contact-list{display:grid;gap:14px}
+  .ci{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;padding:16px 20px;transition:.2s}
+  .ci:hover{background:rgba(255,255,255,.12);transform:translateX(4px)}
+  .ci .ic{width:44px;height:44px;border-radius:10px;background:var(--gold);color:#fff;display:grid;place-items:center;
+    font-size:1.15rem;flex-shrink:0}
+  .ci .k{font-size:.78rem;color:#9fb0c9;letter-spacing:.05em;text-transform:uppercase}
+  .ci .v{font-weight:600;font-size:1.02rem}
+
+  footer{background:#0b1830;color:#8595ad;text-align:center;padding:34px 0;font-size:.9rem}
+  footer b{color:#fff;font-family:'Playfair Display',serif}
+
+  /* LIGHTBOX */
+  .lb{position:fixed;inset:0;background:rgba(8,16,32,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:30px}
+  .lb.open{display:flex}
+  .lb-stage{position:relative;line-height:0}
+  .lb img{max-width:92vw;max-height:88vh;border-radius:10px;box-shadow:var(--shadow-lg)}
+  .lb-close{position:absolute;top:24px;right:30px;color:#fff;font-size:2.2rem;cursor:pointer;line-height:1;background:none;border:0}
+  .lb-cap{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#cfd8e6;font-size:.95rem}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(min-width:1500px){
+    .proj-grid{grid-template-columns:repeat(4,1fr)}
+    .gallery{grid-template-columns:repeat(6,1fr)}
+    .video-grid{grid-template-columns:repeat(4,1fr)}
+  }
+  @media(min-width:1900px){
+    .proj-grid{grid-template-columns:repeat(5,1fr)}
+  }
+  @media(max-width:980px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+    .hero-card{max-width:380px}
+    .skill-grid,.proj-grid,.video-grid{grid-template-columns:repeat(2,1fr)}
+    .cert-grid,.dip-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:680px){
+    .section{padding:64px 0}
+    .nav-links{display:none}
+    .nav-toggle{display:block}
+    .skill-grid,.proj-grid,.video-grid,.cert-grid,.dip-grid,.gallery{grid-template-columns:1fr}
+    .gallery{grid-auto-rows:220px}
+    .gallery figure.wide{grid-column:span 1}
+    .hero-stats{gap:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#hero" class="brand"><span class="mark">MG</span> Mouhamed Guindo</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">Profil</a>
+      <a href="#skills">Compétences</a>
+      <a href="#projects">Projets</a>
+      <a href="#gallery">Rendus 3D</a>
+      <a href="#experience">Parcours</a>
+      <a href="#contact" class="btn btn-gold">Me contacter</a>
+    </nav>
+    <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('show')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Génie Civil &amp; Structural · BIM</div>
+      <h1>Concevoir, calculer<br>&amp; <span class="accent">visualiser</span> le bâti.</h1>
+      <p class="role">Mouhamed Guindo — Expert Structure &amp; Modélisation BIM</p>
+      <p class="lead">Plus de 8 ans d'expérience entre le Maroc et le Sénégal en contrôle technique,
+        conception structurale et visualisation architecturale 3D. Maîtrise des Eurocodes, des outils CAO
+        et intégration de l'IA dans le processus de conception.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-gold">Voir mes projets →</a>
+        <a href="#contact" class="btn btn-ghost">Disponible pour mission</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">8+</div><div class="lab">Ans d'expérience</div></div>
+        <div class="stat"><div class="num">30+</div><div class="lab">Projets &amp; rendus</div></div>
+        <div class="stat"><div class="num">10+</div><div class="lab">Certifications</div></div>
+        <div class="stat"><div class="num">2</div><div class="lab">Pays · Maroc &amp; Sénégal</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-photo">
+        <img src="profil.jpg" onerror="this.onerror=null;this.src='renders/villa-luxe-palmiers-1.jpg'" alt="Mouhamed Guindo — Responsable d'Études">
+      </div>
+      <div class="hero-badge">
+        <span class="b-ic">★</span>
+        <div><b>Mouhamed Guindo</b><span>Responsable d'Études · Expert BIM</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Profil professionnel</div>
+      <h2>Le professionnel qui relie structure, BIM et innovation.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>Professionnel en <strong>Génie Civil</strong> avec plus de 8 ans d'expérience dans le
+          contrôle technique, la conception structurale et la visualisation architecturale 3D.
+          J'interviens sur des projets variés allant du contrôle de conformité à la modélisation
+          avancée BIM.</p>
+        <p>Mon approche combine la <strong>maîtrise des Eurocodes</strong> et des logiciels de calcul
+          (Robot Structural, CYPECAD, Tekla) avec des outils de rendu photoréaliste (Lumion, D5 Render)
+          et de modélisation (Revit, ArchiCAD, Blender).</p>
+        <p>Passionné par l'innovation, j'intègre aujourd'hui l'<strong>Intelligence Artificielle</strong>
+          et le scripting Python dans mes workflows pour automatiser le ferraillage, optimiser les
+          structures et accélérer la production de plans d'exécution.</p>
+      </div>
+      <aside class="quick reveal">
+        <h4>En bref</h4>
+        <ul>
+          <li><span class="k">Poste visé</span><span class="v">Chargé d'Études Structure · BIM Manager</span></li>
+          <li><span class="k">Localisation</span><span class="v">Casablanca · Dakar</span></li>
+          <li><span class="k">Mobilité</span><span class="v">Maroc &amp; Sénégal</span></li>
+          <li><span class="k">Expérience</span><span class="v">8+ ans</span></li>
+          <li><span class="k">Langues</span><span class="v">FR · EN · Wolof</span></li>
+          <li><span class="k">Disponibilité</span><span class="v">Immédiate</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section--soft" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Compétences &amp; outils</div>
+      <h2>Une boîte à outils complète, du calcul au rendu.</h2>
+      <p>De l'analyse structurale réglementaire à la visualisation client, en passant par l'automatisation par IA.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card reveal">
+        <div class="ic">🏗️</div>
+        <h3>Calcul &amp; Structure</h3>
+        <div class="tags">
+          <span class="tag">Robot Structural</span><span class="tag">CYPECAD / CYPE</span>
+          <span class="tag">Tekla Structures</span><span class="tag">Note de calcul</span>
+          <span class="tag">Métré &amp; estimation</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="ic">📐</div>
+        <h3>CAO &amp; BIM</h3>
+        <div class="tags">
+          <span class="tag">Revit</span><span class="tag">AutoCAD</span><span class="tag">ArchiCAD</span>
+          <span class="tag">SketchUp</span><span class="tag">Workflows BIM</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="ic">🎨</div>
+        <h3>Rendu 3D &amp; Visualisation</h3>
+        <div class="tags">
+          <span class="tag">Lumion</span><span class="tag">D5 Render</span><span class="tag">Blender</span>
+          <span class="tag">Rendu photoréaliste</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="ic">🤖</div>
+        <h3>IA &amp; Automatisation</h3>
+        <div class="tags">
+          <span class="tag">Python (scripting)</span><span class="tag">Robot API</span>
+          <span class="tag">Midjourney</span><span class="tag">Runway ML</span>
+          <span class="tag">Optimisation ferraillage</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="ic">📋</div>
+        <h3>Normes &amp; Réglementation</h3>
+        <div class="tags">
+          <span class="tag lvl">Eurocode 2</span><span class="tag lvl">Eurocode 3</span>
+          <span class="tag lvl">BAEL 91</span><span class="tag">DTU</span>
+          <span class="tag">Normes MA &amp; SN</span><span class="tag">RPA99/2003</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="ic">🌍</div>
+        <h3>Langues</h3>
+        <div class="tags">
+          <span class="tag lvl">Français — Courant</span><span class="tag">Anglais — Intermédiaire</span>
+          <span class="tag lvl">Wolof — Courant</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Réalisations</div>
+      <h2>Des projets concrets, du concept à l'exécution.</h2>
+      <p>Conception structurale, modélisation BIM, rendus photoréalistes et études techniques pour des projets résidentiels, hôteliers et industriels.</p>
+    </div>
+    <div class="proj-grid">
+
+      <article class="card reveal">
+        <div class="card-img"><span class="card-cat">Appart-Hôtel</span>
+          <img src="renders/hotel-exterieur-nuit.jpg" alt="Blue Crest"></div>
+        <div class="card-body">
+          <h3>Blue Crest — Appart-Hôtel 3500 m²</h3>
+          <p>Conception complète d'un complexe multi-activités (hébergement, restaurant, coworking) : architecture, métré des surfaces par niveau, étude financière et dossier de présentation investisseurs.</p>
+          <div class="card-meta"><span class="tag">Architecture</span><span class="tag">Métré</span><span class="tag">Étude de rentabilité</span></div>
+          <div class="card-foot">
+            <a class="link" href="projets/bleu-crest/presentation-complete.html" target="_blank">Voir la présentation →</a>
+            <span class="scope">3500 m² · R+4</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img"><span class="card-cat">Résidentiel</span>
+          <img src="renders/villa-faye-salon-piano-1.jpg" alt="Villa Faye"></div>
+        <div class="card-body">
+          <h3>Villa Faye — Résidence de prestige</h3>
+          <p>Modélisation et rendus photoréalistes d'une villa haut de gamme : salons, bibliothèque, cheminée et espace piano. Travail d'ambiance lumineuse et de matériaux pour validation client.</p>
+          <div class="card-meta"><span class="tag">Rendu 3D</span><span class="tag">Design intérieur</span><span class="tag">Lumion</span></div>
+          <div class="card-foot">
+            <a class="link" href="#gallery">Voir les rendus →</a>
+            <span class="scope">Villa privée</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img"><span class="card-cat">Bien-être</span>
+          <img src="renders/wassado-hammam-rendus-ambiance.jpg" alt="Wassado Hammam"></div>
+        <div class="card-body">
+          <h3>Wassado — Hammam &amp; Spa</h3>
+          <p>Conception d'un espace bien-être : aménagement des cabines, rendus d'ambiance et mise en scène de l'expérience client, du volume brut à l'espace meublé et éclairé.</p>
+          <div class="card-meta"><span class="tag">Aménagement</span><span class="tag">Rendu d'ambiance</span></div>
+          <div class="card-foot">
+            <a class="link" href="#gallery">Voir les rendus →</a>
+            <span class="scope">Spa &amp; détente</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img"><span class="card-cat">Commerce</span>
+          <img src="renders/jaayma-boutique-rose.jpg" alt="Jaayma Boutique"></div>
+        <div class="card-body">
+          <h3>Jaayma — Boutique &amp; façade</h3>
+          <p>Conception d'une boutique : étude de façade, identité visuelle de l'espace et rendus animés (walkthrough vidéo) pour présentation commerciale.</p>
+          <div class="card-meta"><span class="tag">Façade</span><span class="tag">Retail design</span><span class="tag">Vidéo</span></div>
+          <div class="card-foot">
+            <a class="link" href="#videos">Voir la vidéo →</a>
+            <span class="scope">Commerce</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img"><span class="card-cat">Charpente métal</span>
+          <img src="plans/charpente-metal-hangar-1.jpg" alt="Charpente métallique"></div>
+        <div class="card-body">
+          <h3>Hangar industriel — Charpente métallique</h3>
+          <p>Modélisation et dimensionnement d'une charpente métallique : portiques, analyse des contraintes et des déformations sous charges selon l'Eurocode 3.</p>
+          <div class="card-meta"><span class="tag">Eurocode 3</span><span class="tag">Robot Structural</span><span class="tag">Note de calcul</span></div>
+          <div class="card-foot">
+            <a class="link" href="#gallery">Voir les analyses →</a>
+            <span class="scope">Structure acier</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img"><span class="card-cat">Béton armé</span>
+          <img src="plans/structure-beton-3d-1.jpg" alt="Structure béton armé"></div>
+        <div class="card-body">
+          <h3>Structure béton armé — Modélisation 3D</h3>
+          <p>Modélisation 3D d'une ossature en béton armé : poteaux, poutres, planchers et plans 2D d'exécution. Du modèle de calcul aux plans de coffrage.</p>
+          <div class="card-meta"><span class="tag">Eurocode 2 / BAEL</span><span class="tag">CYPECAD</span><span class="tag">Plans d'exécution</span></div>
+          <div class="card-foot">
+            <a class="link" href="#gallery">Voir les plans →</a>
+            <span class="scope">Ossature BA</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img"><span class="card-cat">Étude &amp; Devis</span>
+          <img src="projets/devis-r2-client/plans/images/facade.png" alt="Devis bâtiment R+2"></div>
+        <div class="card-body">
+          <h3>Bâtiment R+2 — Métré &amp; estimation</h3>
+          <p>Analyse de plans et chiffrage complet d'un bâtiment R+2 par lots (fondations, gros œuvre, secondes œuvres, fluides) avec génération automatisée du devis par script Python.</p>
+          <div class="card-meta"><span class="tag">Métré</span><span class="tag">Devis quantitatif</span><span class="tag">Python</span></div>
+          <div class="card-foot">
+            <a class="link" href="projets/devis-r2-client/README.md" target="_blank">Détails du chiffrage →</a>
+            <span class="scope">RDC + 2 étages</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img"><span class="card-cat">Hôtellerie</span>
+          <img src="projets/hotel_rdc_mezzanine/plan_rdc_original.jpg" alt="Hôtel RDC"></div>
+        <div class="card-body">
+          <h3>Hôtel — Aménagement RDC &amp; Mezzanine</h3>
+          <p>Étude d'aménagement du rez-de-chaussée d'un hôtel (réception, lobby, restaurant, cuisine pro) : tracé des cloisons et production des plans d'exécution.</p>
+          <div class="card-meta"><span class="tag">Aménagement</span><span class="tag">Plan RDC</span><span class="tag">AutoCAD</span></div>
+          <div class="card-foot">
+            <a class="link" href="projets/hotel_rdc_mezzanine/plan_rdc_hotel_cloisons.pdf" target="_blank">Voir le plan PDF →</a>
+            <span class="scope">SS + RDC + Mezz. + R+4</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img"><span class="card-cat">Innovation · IA</span>
+          <img src="plans/analyse-contraintes-charpente.jpg" alt="PFE IA Génie Civil"></div>
+        <div class="card-body">
+          <h3>PFE — IA appliquée au ferraillage</h3>
+          <p>Projet de fin d'études : une IA connectée à Robot Structural qui extrait les efforts (N, M, V, T), calcule le ferraillage optimal (Eurocode 2 / RPA99) et génère les plans dans Revit.</p>
+          <div class="card-meta"><span class="tag">Python · Robot API</span><span class="tag">Machine Learning</span><span class="tag">Optimisation</span></div>
+          <div class="card-foot">
+            <a class="link" href="projets/pfe-ia-genie-civil/README.md" target="_blank">Lire le projet →</a>
+            <span class="scope">Recherche &amp; dev</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section--soft" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Galerie</div>
+      <h2>Rendus 3D, calculs &amp; chantier.</h2>
+      <p>Visualisations photoréalistes, modèles de calcul (Robot Structural, CYPECAD), plans de ferraillage et photos de chantier réel. Cliquez pour agrandir.</p>
+    </div>
+    <div class="gal-tabs reveal">
+      <button class="gal-tab active" data-filter="all">Tout</button>
+      <button class="gal-tab" data-filter="render">Rendus 3D</button>
+      <button class="gal-tab" data-filter="plan">Plans &amp; Calculs</button>
+      <button class="gal-tab" data-filter="chantier">Chantier</button>
+    </div>
+    <div class="gallery reveal" id="galleryGrid">
+      <figure class="tall" data-cat="render"><img src="renders/villa-luxe-palmiers-2.jpg" alt=""><figcaption>Villa de luxe — extérieur</figcaption></figure>
+      <figure data-cat="render"><img src="renders/villa-faye-salon-bibliotheque.jpg" alt=""><figcaption>Villa Faye — bibliothèque</figcaption></figure>
+      <figure data-cat="render"><img src="renders/cuisine-bois-moderne.jpg" alt=""><figcaption>Cuisine bois moderne</figcaption></figure>
+      <figure class="wide" data-cat="render"><img src="renders/salle-manger-panorama.jpg" alt=""><figcaption>Salle à manger panoramique</figcaption></figure>
+      <figure data-cat="render"><img src="renders/wassado-hammam-couple-1.jpg" alt=""><figcaption>Wassado — espace hammam</figcaption></figure>
+      <figure data-cat="render"><img src="renders/villa-moderne-nuit.jpg" alt=""><figcaption>Villa moderne — nuit</figcaption></figure>
+      <figure data-cat="plan"><img src="plans/structure-beton-3d-2.jpg" alt=""><figcaption>Ossature béton armé — 3D</figcaption></figure>
+      <figure data-cat="plan"><img src="plans/analyse-deformation-charpente.jpg" alt=""><figcaption>Analyse de déformation — charpente</figcaption></figure>
+      <figure data-cat="render"><img src="renders/salon-vue-mer.jpg" alt=""><figcaption>Salon vue mer</figcaption></figure>
+      <figure class="tall" data-cat="render"><img src="renders/villa-faye-salon-cheminee.jpg" alt=""><figcaption>Villa Faye — cheminée</figcaption></figure>
+      <figure data-cat="plan"><img src="plans/charpente-metal-hangar-2.jpg" alt=""><figcaption>Charpente métallique — hangar</figcaption></figure>
+      <figure data-cat="plan"><img src="plans/plan-2d-structure-portique.jpg" alt=""><figcaption>Plan 2D — portique</figcaption></figure>
+      <figure data-cat="render"><img src="renders/villa-jumele-moderne-1.jpg" alt=""><figcaption>Villas jumelées modernes</figcaption></figure>
+      <figure data-cat="render"><img src="renders/salle-bain-design.jpg" alt=""><figcaption>Salle de bain design</figcaption></figure>
+      <figure class="wide" data-cat="render"><img src="renders/villa-moderne-aerien.jpg" alt=""><figcaption>Villa moderne — vue aérienne</figcaption></figure>
+      <figure data-cat="plan"><img src="plans/portique-metal-structure.jpg" alt=""><figcaption>Portique métallique</figcaption></figure>
+      <figure data-cat="render"><img src="renders/chambre-bois-1.jpg" alt=""><figcaption>Chambre — ambiance bois</figcaption></figure>
+      <figure data-cat="render"><img src="renders/villa-luxe-beton-1.jpg" alt=""><figcaption>Villa béton — design</figcaption></figure>
+      <figure class="wide" data-cat="plan"><img src="STRUCTURE/rsa1.jpg" alt=""><figcaption>Robot Structural — ossature béton R+4</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/480207720_637478088642982_3586098652481566373_n.jpg" alt=""><figcaption>Robot Structural — charpente métallique</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/591737692_818546524510472_8198271806689881892_n.jpg" alt=""><figcaption>Modèle BIM structure — béton armé</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/592891265_818546574510467_7041590183892515827_n.jpg" alt=""><figcaption>Analyse structurelle — cartographie</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/Poutre%20beton.png" alt=""><figcaption>CYPECAD — ferraillage de poutres</figcaption></figure>
+      <figure class="tall" data-cat="plan"><img src="STRUCTURE/poteau.jpg" alt=""><figcaption>Plan de ferraillage — poteau</figcaption></figure>
+      <figure class="wide" data-cat="chantier"><img src="STRUCTURE/WhatsApp%20Image%202026-05-15%20at%2014.42.33.jpeg" alt=""><figcaption>Chantier — fondations &amp; semelles</figcaption></figure>
+
+      <!-- Chantier (photos réelles) -->
+      <figure class="tall" data-cat="chantier"><img src="STRUCTURE/IMG_20240816_154348_083.jpg" alt=""><figcaption>Chantier — cage d'armature de poteau</figcaption></figure>
+      <figure data-cat="chantier"><img src="STRUCTURE/IMG-20230824-WA0004.jpg" alt=""><figcaption>Chantier — bâtiment R+1</figcaption></figure>
+      <figure data-cat="chantier"><img src="STRUCTURE/IMG-20230825-WA0005.jpg" alt=""><figcaption>Chantier — gros œuvre &amp; échafaudage</figcaption></figure>
+      <figure data-cat="chantier"><img src="STRUCTURE/IMG-20240204-WA0005.jpg" alt=""><figcaption>Chantier — fondations &amp; terrassement</figcaption></figure>
+      <figure data-cat="chantier"><img src="STRUCTURE/IMG_20240816_154616_416.jpg" alt=""><figcaption>Chantier — ferraillage de voile</figcaption></figure>
+      <figure data-cat="chantier"><img src="STRUCTURE/IMG_20240816_154733_343.jpg" alt=""><figcaption>Chantier — poteaux en élévation</figcaption></figure>
+      <figure data-cat="chantier"><img src="STRUCTURE/WhatsApp%20Image%202026-05-15%20at%2014.42.34.jpeg" alt=""><figcaption>Chantier — coulage de dalle</figcaption></figure>
+      <figure data-cat="chantier"><img src="STRUCTURE/IMG-20231117-WA0000.jpg" alt=""><figcaption>Chantier — panneau de projet</figcaption></figure>
+      <figure data-cat="chantier"><img src="STRUCTURE/IMG-20231115-WA0005.jpg" alt=""><figcaption>Chantier — ouvrage en béton</figcaption></figure>
+
+      <!-- Structure & calculs -->
+      <figure class="tall" data-cat="plan"><img src="STRUCTURE/r+7.webp" alt=""><figcaption>Modèle structure béton — R+7</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/structure%20mixte.gif" alt=""><figcaption>Structure mixte — modèle 3D</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/27ad5250-92f0-4593-a9aa-15b0414a5858.jpg" alt=""><figcaption>Portique BIM — ossature 3D</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/d8e366bb-186d-4d92-bfac-83811dadcaa5.jpg" alt=""><figcaption>Modèle structure 3D</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/220e6761-d3c1-45e1-9aa9-85b7ceaee6d6.jpg" alt=""><figcaption>Noyau structurel — modèle 3D</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/IMG-20240209-WA0020.jpg" alt=""><figcaption>Diagramme de flèche — calcul</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/IMG-20230904-WA0020.jpg" alt=""><figcaption>Modèle filaire — analyse</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/IMG-20230913-WA0012.jpg" alt=""><figcaption>Cartographie des efforts</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/IMG-20240207-WA0015.jpg" alt=""><figcaption>Maquette BIM — isométrie</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/cypecad_poutre_beton_03.webp" alt=""><figcaption>CYPECAD — poutre béton</figcaption></figure>
+      <figure data-cat="plan"><img src="STRUCTURE/IMG-20231101-WA0016.jpg" alt=""><figcaption>Charpente bois — toiture 3D</figcaption></figure>
+
+      <!-- Rendus supplémentaires -->
+      <figure data-cat="render"><img src="STRUCTURE/26b0e2b6-4231-42a5-a8eb-84a48772ce26.jpg" alt=""><figcaption>Villa moderne — rendu</figcaption></figure>
+      <figure data-cat="render"><img src="STRUCTURE/a56ec9a3-b5a6-4535-ac65-7dec59ae4822.jpg" alt=""><figcaption>Villa contemporaine</figcaption></figure>
+      <figure data-cat="render"><img src="STRUCTURE/c720bf78-d895-4c58-8b15-8a7f2156c1f8.jpg" alt=""><figcaption>Façade d'immeuble</figcaption></figure>
+      <figure data-cat="render"><img src="STRUCTURE/IMG-20230828-WA0005.jpg" alt=""><figcaption>Intérieur — ambiance bois</figcaption></figure>
+      <figure class="wide" data-cat="render"><img src="STRUCTURE/WhatsApp%20Image%202026-05-20%20at%2001.46.16.jpeg" alt=""><figcaption>Panorama bord de mer</figcaption></figure>
+      <figure data-cat="render"><img src="STRUCTURE/WhatsApp%20Image%202026-05-22%20at%2006.19.29.jpeg" alt=""><figcaption>Espace bureau — rendu</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="section" id="videos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Animations</div>
+      <h2>Walkthroughs &amp; vidéos de projet.</h2>
+      <p>Visites virtuelles animées et contenus pédagogiques produits à partir des modèles 3D.</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal">
+        <video controls preload="metadata" poster="videos/poster-villa-md.jpg" src="videos/villa-walkthrough-md.mp4"></video>
+        <div class="vc-cap"><b>Villa contemporaine — visite immersive</b><span>Walkthrough 3D · architecture &amp; intérieur</span></div>
+      </div>
+      <div class="video-card reveal">
+        <video controls preload="metadata" poster="videos/poster-resort.jpg" src="videos/resort-survol-web.mp4"></video>
+        <div class="vc-cap"><b>Complexe hôtelier en bord de mer</b><span>Survol 3D du projet</span></div>
+      </div>
+      <div class="video-card reveal">
+        <video controls preload="metadata" poster="videos/poster-royal-tulip.jpg" src="videos/royal-tulip-web.mp4"></video>
+        <div class="vc-cap"><b>Royal Tulip — espace commercial</b><span>Conception &amp; visite 3D</span></div>
+      </div>
+      <div class="video-card reveal">
+        <video controls preload="metadata" poster="renders/villa-moderne-jour.jpg" src="videos/clip-1-walkthrough-web.mp4"></video>
+        <div class="vc-cap"><b>Walkthrough résidentiel</b><span>Visite animée d'un projet 3D</span></div>
+      </div>
+      <div class="video-card reveal">
+        <video controls preload="metadata" poster="renders/jaayma-boutique-facade.jpg" src="videos/jaayma-boutique-1.mp4"></video>
+        <div class="vc-cap"><b>Jaayma — Boutique</b><span>Présentation animée de la façade</span></div>
+      </div>
+      <div class="video-card reveal">
+        <video controls preload="metadata" poster="renders/hotel-exterieur-nuit.jpg" src="videos/bungalow-hotel-wsc.mp4"></video>
+        <div class="vc-cap"><b>Bungalow hôtelier</b><span>Animation extérieure du projet</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section section--soft" id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Parcours professionnel</div>
+      <h2>8 ans sur le terrain, du bureau d'études au contrôle.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date">Juil. 2022 — Aujourd'hui · Poste actuel</div>
+        <h3>Technicien de Contrôle en Génie Civil</h3>
+        <div class="tl-org">FABRA CONTRÔLE · Casablanca, Maroc</div>
+        <ul>
+          <li>Analyse et vérification des plans d'exécution et notes de calcul (Eurocode 2/3, BAEL)</li>
+          <li>Établissement des programmes de contrôle et listes de points d'arrêt pour toutes phases</li>
+          <li>Modélisation structurale avancée avec Robot Structural Analysis et CYPECAD</li>
+          <li>Rédaction de rapports de contrôle, PV de réception et fiches de non-conformité</li>
+          <li>Coordination technique avec BE, maîtres d'œuvre et entreprises</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">Mission récente</div>
+        <h3>Responsable d'Études</h3>
+        <div class="tl-org">ZETA — Étude, Expertise &amp; Réalisations</div>
+        <ul>
+          <li>Pilotage des études techniques et structurales (béton armé &amp; charpente métallique)</li>
+          <li>Modélisation BIM et production des plans d'exécution (Revit, Robot Structural, CYPECAD)</li>
+          <li>Coordination de l'équipe d'études et interface avec la maîtrise d'œuvre et les entreprises</li>
+          <li>Métrés, devis quantitatifs et suivi des réalisations sur chantier</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">2023 — 2024</div>
+        <h3>Chargé d'Études (temps partiel)</h3>
+        <div class="tl-org">TOROKO WA BINAYATE · Casablanca, Maroc</div>
+        <ul>
+          <li>Études techniques et dimensionnement de structures de bâtiment</li>
+          <li>Production de plans d'exécution et détails techniques sous AutoCAD</li>
+          <li>Métrés, estimations et rédaction de pièces écrites</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">2022 — 2023</div>
+        <h3>Technicien Études &amp; Conception (partiel)</h3>
+        <div class="tl-org">BAGUI ETUDE SARL · Casablanca, Maroc</div>
+        <ul>
+          <li>Réalisation d'études structurales et dimensionnement de bâtiments courants</li>
+          <li>Modélisation 3D et rendus architecturaux pour présentations clients</li>
+          <li>Élaboration de devis quantitatifs et estimatifs (MAD / FCFA)</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">Janv. — Juin 2022</div>
+        <h3>Dessinateur Architecte</h3>
+        <div class="tl-org">ARES TRAVAUX · Rabat, Maroc</div>
+        <ul>
+          <li>Création de plans architecturaux (exécution, façades, coupes) sous AutoCAD &amp; SketchUp</li>
+          <li>Modélisation 3D et rendus de conception pour les parties prenantes</li>
+          <li>Collaboration directe avec architectes et ingénieurs</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">Mars — Juin 2020</div>
+        <h3>Assistant Dessinateur — Technicien Études</h3>
+        <div class="tl-org">Bureau d'Études ABTP · Dakar, Sénégal</div>
+        <ul>
+          <li>Réalisation de dessins techniques et plans d'exécution AutoCAD</li>
+          <li>Assistance aux ingénieurs pour études de dimensionnement et métrés</li>
+          <li>Estimation des coûts et planification des travaux</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION & CERTIFS -->
+<section class="section" id="certs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Diplômes &amp; Certifications</div>
+      <h2>Des certifications signées par les meilleures universités.</h2>
+      <p>Certificats vérifiés obtenus auprès d'EPFL, Columbia University, UC Irvine, National Taiwan University, Autodesk et L&amp;T EduTech. Cliquez pour ouvrir le document officiel.</p>
+    </div>
+    <div class="dip-grid">
+      <a class="dip reveal" href="diplomes/art-structures.pdf" target="_blank">
+        <div class="dip-img"><img src="diplomes/art-structures.jpg" alt="Certificat Art des structures — EPFL"></div>
+        <div class="dip-cap"><b>L'Art des structures</b><span>EPFL · Treillis, poutres, dalles &amp; cadres</span><span class="open">📄 Voir le diplôme</span></div>
+      </a>
+      <a class="dip reveal" href="diplomes/bim.pdf" target="_blank">
+        <div class="dip-img"><img src="diplomes/bim.jpg" alt="Certificat BIM — National Taiwan University"></div>
+        <div class="dip-cap"><b>BIM Application for Engineers</b><span>National Taiwan University</span><span class="open">📄 Voir le diplôme</span></div>
+      </a>
+      <a class="dip reveal" href="diplomes/autodesk.pdf" target="_blank">
+        <div class="dip-img"><img src="diplomes/autodesk.jpg" alt="Certificat Autodesk AutoCAD"></div>
+        <div class="dip-cap"><b>AutoCAD — Certified Professional</b><span>Autodesk · Design &amp; Drafting</span><span class="open">📄 Voir le diplôme</span></div>
+      </a>
+      <a class="dip reveal" href="diplomes/project-management.pdf" target="_blank">
+        <div class="dip-img"><img src="diplomes/project-management.jpg" alt="Certificat Construction Project Management — Columbia University"></div>
+        <div class="dip-cap"><b>Construction Project Management</b><span>Columbia University</span><span class="open">📄 Voir le diplôme</span></div>
+      </a>
+      <a class="dip reveal" href="diplomes/planification.pdf" target="_blank">
+        <div class="dip-img"><img src="diplomes/planification.jpg" alt="Certificat Construction Scheduling — Columbia University"></div>
+        <div class="dip-cap"><b>Construction Scheduling</b><span>Columbia University · Planification</span><span class="open">📄 Voir le diplôme</span></div>
+      </a>
+      <a class="dip reveal" href="diplomes/management-projets.pdf" target="_blank">
+        <div class="dip-img"><img src="diplomes/management-projets.jpg" alt="Certificat Project Management — UC Irvine"></div>
+        <div class="dip-cap"><b>Project Management — The Basics</b><span>University of California, Irvine</span><span class="open">📄 Voir le diplôme</span></div>
+      </a>
+      <a class="dip reveal" href="diplomes/ville-intelligente.pdf" target="_blank">
+        <div class="dip-img"><img src="diplomes/ville-intelligente.jpg" alt="Certificat Smart Cities — EPFL"></div>
+        <div class="dip-cap"><b>Smart Cities</b><span>EPFL · Smart Urban Infrastructures</span><span class="open">📄 Voir le diplôme</span></div>
+      </a>
+      <a class="dip reveal" href="diplomes/hydraulique.pdf" target="_blank">
+        <div class="dip-img"><img src="diplomes/hydraulique.jpg" alt="Certificat Assainissement — EPFL / EAWAG"></div>
+        <div class="dip-cap"><b>Sanitation Systems &amp; Design</b><span>EPFL / EAWAG · Assainissement</span><span class="open">📄 Voir le diplôme</span></div>
+      </a>
+      <a class="dip reveal" href="diplomes/coursera-pm.pdf" target="_blank">
+        <div class="dip-img"><img src="diplomes/coursera-pm.jpg" alt="Certificat Comfort in Buildings — L&T EduTech"></div>
+        <div class="dip-cap"><b>Comfort in Buildings</b><span>L&amp;T EduTech</span><span class="open">📄 Voir le diplôme</span></div>
+      </a>
+    </div>
+
+    <div class="edu-list">
+      <div class="edu reveal"><div class="yr">2020 — 2021</div><div class="det"><b>Licence Pro. Génie Civil BTP</b><span>INGI Casablanca · + Formation RSA &amp; CYPE ZETA (Étude &amp; Réalisations)</span></div></div>
+      <div class="edu reveal"><div class="yr">2019 — 2020</div><div class="det"><b>BTS Génie Civil BTP</b><span>IPD Thomas Sankara, Dakar</span></div></div>
+      <div class="edu reveal"><div class="yr">2018 — 2019</div><div class="det"><b>Licence 1 Génie Civil</b><span>IPD Thomas Sankara, Dakar</span></div></div>
+      <div class="edu reveal"><div class="yr">2017 — 2018</div><div class="det"><b>Baccalauréat Scientifique</b><span>Lycée Blaise Diagne, Dakar</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Construisons votre prochain projet ensemble.</h2>
+      <p>Disponible pour des missions en études de structure, BIM, contrôle technique ou visualisation 3D —
+        au Maroc, au Sénégal et à distance. N'hésitez pas à me contacter.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="mailto:guindopp@gmail.com" class="btn btn-gold">✉️ Envoyer un email</a>
+        <a href="https://wa.me/212623834865" target="_blank" class="btn btn-wa">💬 Écrire sur WhatsApp</a>
+      </div>
+    </div>
+    <div class="contact-list reveal">
+      <a class="ci" href="tel:+212623834865"><span class="ic">📞</span><div><div class="k">Téléphone</div><div class="v">+212 623 834 865</div></div></a>
+      <a class="ci" href="https://wa.me/212623834865" target="_blank"><span class="ic">💬</span><div><div class="k">WhatsApp</div><div class="v">+212 623 834 865</div></div></a>
+      <a class="ci" href="mailto:guindopp@gmail.com"><span class="ic">✉️</span><div><div class="k">Email</div><div class="v">guindopp@gmail.com</div></div></a>
+      <a class="ci" href="https://www.linkedin.com/in/mouhamed-guindo-amet090997mhg" target="_blank"><span class="ic">in</span><div><div class="k">LinkedIn</div><div class="v">mouhamed-guindo-amet090997mhg</div></div></a>
+      <div class="ci"><span class="ic">📍</span><div><div class="k">Localisation</div><div class="v">Casablanca, Maroc · Dakar, Sénégal</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Mouhamed Guindo</b> — Expert Structure &amp; BIM · Génie Civil &amp; Structural<br>
+    © <span id="year"></span> · Portfolio professionnel · Maroc &amp; Sénégal
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lightbox">
+  <button class="lb-close" id="lbClose">&times;</button>
+  <div class="lb-stage"><img id="lbImg" src="" alt=""></div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Gallery filter
+  const tabs = document.querySelectorAll('.gal-tab');
+  const figs = document.querySelectorAll('#galleryGrid figure');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active')); t.classList.add('active');
+    const f=t.dataset.filter;
+    figs.forEach(fig=>{ fig.style.display = (f==='all'||fig.dataset.cat===f)?'':'none'; });
+  }));
+
+  // Lightbox
+  const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+  figs.forEach(fig=>fig.addEventListener('click',()=>{
+    const img=fig.querySelector('img'),cap=fig.querySelector('figcaption');
+    lbImg.src=img.src; lbCap.textContent=cap?cap.textContent:''; lb.classList.add('open');
+  }));
+  function closeLb(){lb.classList.remove('open');lbImg.src='';}
+  document.getElementById('lbClose').addEventListener('click',closeLb);
+  lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+
+  // Mobile nav close on click
+  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('show')));
+</script>
+<style>
+  @media(max-width:680px){ #navLinks.show{display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;
+    background:#fff;padding:18px 28px;gap:16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)} }
+</style>
+</body>
+</html>
